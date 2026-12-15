@@ -1,101 +1,55 @@
-# LaWallet NWC Documentation
+<p align="center">
+  <img src="public/logos/lawallet.svg" alt="LaWallet" width="240">
+</p>
 
-Interactive documentation for [LaWallet NWC](https://github.com/lawalletio/lawallet-nwc) — the open-source Lightning Address platform with Nostr Wallet Connect.
+# LaWallet docs
 
-Built with [Fumadocs](https://fumadocs.dev) + [Sandpack](https://sandpack.codesandbox.io/) for live, editable code examples.
+The documentation site for [LaWallet](https://lawallet.io): how to run a server, use the wallet and build on it. Live at [docs.lawallet.io](https://docs.lawallet.io).
 
-## Quick Start
+Built with [Fumadocs](https://fumadocs.dev) on Next.js, styled with the [LaWallet brand kit](https://github.com/lawalletio/branding) (`@lawallet/branding`).
+
+## Run it
 
 ```bash
 bun install
 bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Stack
-
-- **Fumadocs** v16 — MDX documentation framework with search, sidebar, and ToC
-- **Sandpack** v2 — In-browser code editor and preview for interactive examples
-- **Next.js** 16 — React framework with App Router and static generation
-- **Tailwind CSS** v4 — Utility-first styling
-- **bun** — Package manager and runtime
-
-## Project Structure
-
-```
-├── app/                    # Next.js App Router
-│   ├── (home)/             # Landing page
-│   ├── docs/               # Documentation layout and pages
-│   └── api/search/         # Full-text search endpoint
-├── components/             # Sandpack wrappers and utilities
-├── content/docs/           # MDX documentation files
-│   ├── getting-started/    # Quick start, vision, onboarding, Docker
-│   ├── architecture/       # System design, service docs
-│   ├── guides/             # SDK, JWT auth, testing
-│   ├── api-reference/      # REST API docs
-│   ├── plugins/            # Events, Badges, Commerce proposals
-│   ├── integrations/       # WordPress
-│   ├── roadmap/            # Month 1-6 plans
-│   ├── changelogs/         # Monthly changelogs
-│   └── reports/            # OpenSats grant reports
-├── lib/                    # Source loader and layout config
-├── source.config.ts        # Fumadocs MDX collection config
-└── mdx-components.tsx      # MDX component registry
-```
-
-## Adding Documentation
-
-Create an `.mdx` file in `content/docs/`:
-
-```mdx
----
-title: My Page
-description: Short description for search and meta tags.
----
-
-## Content here
-
-Regular markdown with code blocks, tables, and more.
-```
-
-Update the corresponding `meta.json` to include the page in the sidebar.
-
-## Adding Interactive Examples
-
-Three Sandpack components are available in any MDX file:
-
-```mdx
-{/* Full editor + preview */}
-<SandpackLive
-  template="react-ts"
-  files={{
-    "/App.tsx": `export default function App() {
-  return <h1>Hello</h1>;
-}`,
-  }}
-/>
-
-{/* Simple embed */}
-<SandpackExample template="react-ts" />
-
-{/* Code-only with console */}
-<SandpackCodeOnly
-  template="vanilla-ts"
-  files={{
-    "/index.ts": `console.log("Hello");`,
-  }}
-/>
-```
-
-## Building
+Open http://localhost:3000.
 
 ```bash
 bun run build
 ```
 
-Generates 32 static pages ready for deployment on Vercel, Netlify, or any static host.
+## Structure
+
+```
+app/                 Next.js routes: home page, docs layout, search API
+  global.css         Brand tokens on Fumadocs: night canvas, Geist, one tone per page
+content/docs/        Pages, in MDX. Each folder's meta.json sets the sidebar order
+  quick-start.mdx
+  deploy/            Umbrel, Start9, Docker, Vercel, from source, domain, environment
+  wallet/            The Android wallet: Lightning, onchain, USDT, cash out, NFC
+  guides/            Running a community: admin, addresses, wallets, cards, links
+  build/             SDK, authentication, contributing
+  api-reference/     REST routes
+  standards/         One page per protocol, with a support table
+  architecture/      How a server is put together
+  roadmap/ reports/ changelogs/   The grant and release history
+components/flow.tsx  The one-line sequence diagram used in standards pages
+public/logos/        The logo (from the brand kit) and deploy target logos
+```
+
+## Writing
+
+- Sentence case, short sentences. Two short beats for headlines.
+- Write LaWallet, Lightning, onchain, sats, Nostr, Lightning address, open source.
+- Never promise returns or price. Don't call onchain "instant" or fees "free".
+- Use demo data only: `ana@lawallet.io`, `wallet.example.com`, 21,000 sats.
+- Every claim about the product must match the source repos. Commands must be copyable as they are.
+
+Pages can use `<Steps>`, `<Tabs>`, `<Cards>`, `<Callout>` and `<Flow>`. A page's tone comes from its path: `wallet/onchain` is orange, `wallet/usdt` teal, `wallet/cash-out` grey, everything else Lightning blue (see `app/docs/[[...slug]]/page.tsx`).
 
 ## License
 
-MIT
+MIT for the code and text. The LaWallet name and logo are covered by the brand kit's [trademark policy](https://github.com/lawalletio/branding/blob/main/TRADEMARKS.md).

@@ -1,0 +1,35 @@
+---
+title: Deploy
+description: Run your own LaWallet server. Pick the path that fits your hardware.
+---
+
+A LaWallet server is the webapp and API (`lawallet-nwc`), a **payment listener** that watches Nostr relays for your users' wallets, and a PostgreSQL database. It holds no funds: payments go to each user's remote wallet over NWC.
+
+## Choose a path
+
+| Path | Best for | Listener | Time |
+|------|----------|:-:|------|
+| [Umbrel](/docs/deploy/umbrel) | A home node, one click | Included | Minutes |
+| [Start9](/docs/deploy/start9) | A home node, one click | Included | Minutes |
+| [Docker](/docs/deploy/docker) | A VPS or your own server | Included | About 10 minutes |
+| [Vercel](/docs/deploy/vercel) | Cloud, no server to manage | Host it separately | About 15 minutes |
+| [From source](/docs/deploy/from-source) | Developing LaWallet | Optional | About 15 minutes |
+
+<Cards>
+  <Card title="Umbrel" href="/docs/deploy/umbrel" description="Install from the Umbrel app store." />
+  <Card title="Start9" href="/docs/deploy/start9" description="Install from the community marketplace." />
+  <Card title="Docker" href="/docs/deploy/docker" description="Published multi-arch images and Compose." />
+  <Card title="Vercel" href="/docs/deploy/vercel" description="Deploy the webapp in one click." />
+</Cards>
+
+## Then
+
+1. [First run](/docs/deploy/first-run): claim the admin and finish the setup wizard.
+2. [Connect your domain](/docs/deploy/domain): so `ana@yourdomain` resolves.
+3. [Environment](/docs/deploy/environment): every secret and setting, if you run Docker or Vercel.
+
+<Callout type="warn" title="Pre-alpha">
+  LaWallet NWC is pre-alpha software. Start with small amounts.
+</Callout>
+
+Other hosts work too: the repository also ships configs for Netlify and Coolify, and a Fly config for the listener. See the [repository docs](https://github.com/lawalletio/lawallet-nwc/tree/main/apps/docs/content/docs/deploy).

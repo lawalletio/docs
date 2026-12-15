@@ -1,0 +1,45 @@
+---
+title: First run
+description: Claim the admin, set your domain, and get ready for your first address.
+---
+
+<Steps>
+  <Step>
+    ### Sign in and claim the server
+
+    Open `/admin`. **The first person to sign in becomes the root admin**, so do this right after you deploy.
+
+    Sign in with any of:
+
+    - A Nostr browser extension, such as Alby or nos2x (NIP-07)
+    - A remote signer, `bunker://…` (NIP-46)
+    - A passkey
+    - Your `nsec`, pasted
+    - A magic link by email, once email is set up
+  </Step>
+  <Step>
+    ### Set your domain
+
+    The setup wizard asks for the domain your addresses live on, for example `yourclub.org`, and claims your community. You can change it later under **Settings → Infrastructure**, next to **This instance endpoint**: the public URL the server itself answers on.
+
+    Then [connect your domain](/docs/deploy/domain).
+  </Step>
+  <Step>
+    ### Finish the settings
+
+    | Tab | What to set |
+    |-----|-------------|
+    | **Infrastructure** | Domain, endpoint, Nostr relays, media servers |
+    | **Branding** | Community name, logotype, isotype, look and social links |
+    | **Wallet** | Registration, paid or free addresses, card activation bonuses, maintenance mode |
+    | **NWC Services** | The listener, and the `nsec` that signs zap receipts (stored encrypted) |
+    | **Backup & Restore** | Export or import the whole server |
+  </Step>
+  <Step>
+    ### Create the first address
+
+    Open **Addresses → Register**, or sign in to `/wallet` and claim a name. Then [test it](/docs/guides/lightning-addresses#test-an-address).
+  </Step>
+</Steps>
+
+Invite your people with the [Android wallet](/docs/wallet) or the webapp at `/wallet`. Give other admins a role under **Users**: see [Admin dashboard](/docs/guides/admin#roles).

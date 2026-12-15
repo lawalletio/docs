@@ -9,8 +9,7 @@
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
-    "@codesandbox/sandpack-react": "^2.20.0",
-    "@codesandbox/sandpack-themes": "^2.0.21",
+    "@lawallet/branding": "github:lawalletio/branding",
     "fumadocs-core": "16.6.0",
     "fumadocs-mdx": "14.2.7",
     "fumadocs-ui": "16.6.0",

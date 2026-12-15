@@ -1,0 +1,106 @@
+---
+title: Docker
+description: Run the published images with Docker Compose. Web, listener and database in one command.
+---
+
+The images are multi-arch (`linux/amd64`, `linux/arm64`), so the same tag runs on a VPS, a Raspberry Pi or Apple Silicon.
+
+| Image | What |
+|-------|------|
+| [`masize/lawallet-nwc`](https://hub.docker.com/r/masize/lawallet-nwc) | Webapp and API, port `2288` |
+| `masize/lawallet-nwc-listener` | Payment listener, port `4100`, private |
+
+## Quick start
+
+<Steps>
+  <Step>
+    ### Download the Compose file and the secret generator
+
+    ```bash
+    curl -fsSLO https://raw.githubusercontent.com/lawalletio/lawallet-nwc/main/docker-compose.hub.yml
+    ```
+
+    ```bash
+    curl -fsSLO https://raw.githubusercontent.com/lawalletio/lawallet-nwc/main/scripts/generate-deployment-env.sh && chmod +x generate-deployment-env.sh
+    ```
+  </Step>
+  <Step>
+    ### Generate your secrets
+
+    ```bash
+    ./generate-deployment-env.sh --mode compose --output .env
+    ```
+
+    This writes every secret to `.env` with private permissions, and turns on the listener. It never overwrites an existing file. Back it up: see [Environment](/docs/deploy/environment).
+  </Step>
+  <Step>
+    ### Start
+
+    ```bash
+    docker compose -f docker-compose.hub.yml up -d
+    ```
+
+    The web container waits for Postgres, applies database migrations, then serves on port `2288`.
+  </Step>
+  <Step>
+    ### Check it
+
+    ```bash
+    curl http://localhost:2288/api/health
+    ```
+
+    You should see `{"status":"ok","service":"web","database":"up"}`. Open `http://localhost:2288` and continue with [First run](/docs/deploy/first-run).
+  </Step>
+</Steps>
+
+## Put it behind HTTPS
+
+Don't publish port `2288` to the internet directly. Put a reverse proxy in front (Caddy, nginx or Traefik) that terminates TLS and appends to `X-Forwarded-For`. Rate limits key on that header. With more than one proxy in front, for example Cloudflare then nginx, set `TRUSTED_PROXY_HOPS` to how many there are.
+
+A minimal Caddyfile:
+
+```text
+wallet.example.com {
+  reverse_proxy localhost:2288
+}
+```
+
+## Day to day
+
+```bash
+docker compose -f docker-compose.hub.yml logs -f web
+```
+
+```bash
+docker compose -f docker-compose.hub.yml pull && docker compose -f docker-compose.hub.yml up -d
+```
+
+```bash
+docker compose -f docker-compose.hub.yml down
+```
+
+Pin a release instead of `latest` with `LAWALLET_TAG` in `.env`, for example `LAWALLET_TAG=2.12.0`. Postgres data lives in a named volume; `down -v` deletes it.
+
+## One container, your own database
+
+Already run Postgres? Start only the webapp:
+
+```bash
+docker run -d --name lawallet-web -p 2288:2288 \
+  -e DATABASE_URL="postgresql://user:pass@host:5432/lawallet" \
+  -e JWT_SECRET="$(openssl rand -hex 32)" \
+  -e NWC_VAULT_SECRET="$(openssl rand -hex 32)" \
+  masize/lawallet-nwc:latest
+```
+
+Save the two secrets you generated: changing them later signs everyone out and makes stored wallet connections unreadable. Without the listener, card payments use NWC directly and live notifications are off.
+
+## Build from source
+
+```bash
+git clone https://github.com/lawalletio/lawallet-nwc && cd lawallet-nwc
+```
+
+```bash
+pnpm deploy:env && docker compose up -d
+```

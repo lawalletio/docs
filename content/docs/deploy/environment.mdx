@@ -1,0 +1,59 @@
+---
+title: Environment
+description: Every secret and setting for Docker and cloud deployments, and how to keep them safe.
+---
+
+Umbrel and Start9 generate and keep these for you. On Docker and Vercel, let the generator make them:
+
+```bash
+./generate-deployment-env.sh --mode compose --output .env
+```
+
+Use `--mode cloud --output lawallet-cloud-env` for a [Vercel](/docs/deploy/vercel) webapp with a separate listener.
+
+<Callout type="warn" title="Don't regenerate after launch">
+  Keep these values stable and in an encrypted backup. Replacing a vault key makes stored wallet connections unreadable. Changing a listener secret on one side only disconnects web from the listener.
+</Callout>
+
+## Secrets
+
+Every secret is independent and at least 32 characters. Never reuse one as another.
+
+| Variable | Where | What it protects |
+|----------|-------|------------------|
+| `JWT_SECRET` | Web | Signs sessions. Changing it signs everyone out. |
+| `NWC_VAULT_SECRET` | Web + listener, same value | Encrypts every remote wallet connection and the zap-receipt key. |
+| `KEY_VAULT_SECRET` | Web | Encrypts the Nostr keys the server holds for passkey accounts. |
+| `LISTENER_AUTH_SECRET` | Web + listener | Signs listener-to-web payment webhooks. |
+| `LISTENER_REQUEST_AUTH_SECRET` | Web + listener | Authenticates web-to-listener requests. |
+| `POSTGRES_PASSWORD` | Compose Postgres | The bundled database. |
+
+## Connections
+
+| Variable | Where | Notes |
+|----------|-------|-------|
+| `DATABASE_URL` | Web + listener | The same PostgreSQL database for both. |
+| `DATABASE_URL_UNPOOLED` | Web | Direct connection for migrations, when `DATABASE_URL` is pooled. |
+| `LISTENER_URL` | Web | `http://listener:4100` in Compose, HTTPS in the cloud. |
+| `WEB_ORIGIN` | Listener | Where the listener sends payment webhooks. |
+| `PORT` | Web | Default `2288` in the container. |
+| `LAWALLET_TAG` | Compose | Image version. Default `latest`; pin a release. |
+
+## Useful options
+
+| Variable | Default | What it does |
+|----------|---------|--------------|
+| `TRUSTED_PROXY_HOPS` | `1` | Reverse proxies in front of web, for rate limits. |
+| `RATE_LIMIT_MAX_REQUESTS` | `60` | Requests per client per window. |
+| `UPSTASH_REDIS_URL`, `UPSTASH_REDIS_TOKEN` | | Share rate limits across serverless instances. |
+| `DATA_RETENTION_DAYS` | `90` | Days of activity and delivery history kept. `0` keeps all. |
+| `MAINTENANCE_MODE` | off | Answers every request with 503. |
+| `NIP98_ALLOW_LAN_ORIGINS` | off | Accept Nostr sign-in from LAN names such as `umbrel.local`. |
+| `LOG_LEVEL` | `info` | Log verbosity. |
+| `LNCURL_API_KEY` | | A trusted-caller key for an LNCurl server, so wallet creation isn't capped by one IP. |
+| `SENTRY_DSN` | | Error reporting. |
+| `ANDROID_APP_PACKAGE`, `ANDROID_APP_CERT_SHA256` | | Link a native app to your domain. |
+
+Some settings live in the dashboard, not in env: the zap-receipt `nsec`, email providers and integration API keys. They are stored encrypted in the database.
+
+The full list, with every tuning knob for the listener, is in [`apps/web/.env.example`](https://github.com/lawalletio/lawallet-nwc/blob/main/apps/web/.env.example).

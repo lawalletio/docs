@@ -1,10 +1,12 @@
 ---
-title: "Month 4: User Dashboard + Courtesy NWC (lncurl)"
-description: "Enhancement phase: user-facing dashboard, lncurl courtesy NWC integration, wallet polish."
+title: 'Month 4: User Wallet + Admin Dashboard E2E + Schema Rewrite'
+description: 'Enhancement phase: user-facing wallet, admin dashboard build-out, schema rewrite, LUD-12/16/21 compliance, OpenAPI 3.1, docs site overhaul.'
 ---
 
+import { CheckCircle2 } from 'lucide-react'
+
 **Period:** April 5 - May 5, 2026
-**Status:** Planned
+**Status:** <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-4" /> Completed</span>
 **Depends on:** Month 3 (Nostr Login + Admin Enhancement)
 
 ## Summary
@@ -77,13 +79,13 @@ The User Dashboard is a dedicated area where users manage their profile, identit
 
 ### Overview
 
-Instead of building a custom proxy container, courtesy NWC wallets are provisioned via [**lncurl**](https://github.com/rolznz/lncurl) ([lncurl.lol](https://lncurl.lol)) — an agent-first custodial Lightning wallet powered by Alby Hub. A single HTTP POST creates a wallet and returns an NWC connection string. See [Courtesy NWC via lncurl](../architecture/nwc-proxy) for full specification.
+Instead of building a custom proxy container, courtesy NWC wallets are provisioned via [**lncurl**](https://github.com/rolznz/lncurl) ([lncurl.lol](https://lncurl.lol)) — an agent-first custodial Lightning wallet powered by Alby Hub. A single HTTP POST creates a wallet and returns an NWC connection string. See [Courtesy NWC via lncurl](/docs/guides/remote-wallets) for full specification.
 
 ### Integration
 
 - `lawallet-web` calls `POST https://lncurl.lol` to provision a new wallet
 - Returns NWC connection string directly — no accounts, no OAuth
-- Wallets cost 1 sat/hour, auto-deleted when empty
+- Wallets cost 1 sat every 4 hours, auto-deleted when empty
 - Self-hostable: operators can run their own lncurl instance
 
 ### React Hook
@@ -139,13 +141,13 @@ The wallet already has: login (nsec/extension/create), balance display, send dia
 
 ## Acceptance Criteria
 
-| Deliverable | Criteria | Priority |
-|-------------|----------|----------|
-| User Dashboard | Profile, npub, address config, redirect, NWC management working | P0 |
-| NIP-05 | Platform serves `.well-known/nostr.json`, npub resolution works | P0 |
-| Courtesy NWC (lncurl) | lncurl integration working, provision/revoke flows | P0 |
-| `useCourtesyNWC` | Hook working with lncurl integration | P0 |
-| Wallet polish | Payment history, receive interface, improved NWC flow | P1 |
-| White-label | Logo, colors, CSS injection working | P1 |
-| Landing page | Editable via admin, renders correctly | P2 |
-| E2E | User dashboard and wallet flows covered | P1 |
+| Deliverable           | Criteria                                                        | Priority |
+| --------------------- | --------------------------------------------------------------- | -------- |
+| User Dashboard        | Profile, npub, address config, redirect, NWC management working | P0       |
+| NIP-05                | Platform serves `.well-known/nostr.json`, npub resolution works | P0       |
+| Courtesy NWC (lncurl) | lncurl integration working, provision/revoke flows              | P0       |
+| `useCourtesyNWC`      | Hook working with lncurl integration                            | P0       |
+| Wallet polish         | Payment history, receive interface, improved NWC flow           | P1       |
+| White-label           | Logo, colors, CSS injection working                             | P1       |
+| Landing page          | Editable via admin, renders correctly                           | P2       |
+| E2E                   | User dashboard and wallet flows covered                         | P1       |

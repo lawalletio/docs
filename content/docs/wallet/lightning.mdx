@@ -1,0 +1,36 @@
+---
+title: Lightning
+description: Pay and get paid in sats, through a remote wallet you control.
+---
+
+Every Lightning payment in the app goes through a **remote wallet** over [Nostr Wallet Connect](/docs/standards/nip-47). The LaWallet server is never in the payment path.
+
+## Send
+
+Scan or paste any of these, then swipe to pay:
+
+- A Lightning address: `ana@lawallet.io`
+- An LNURL-pay link, with a comment if the receiver allows it ([LUD-12](/docs/standards/lud-12))
+- A BOLT11 invoice: `lnbc…`
+
+## Receive
+
+- At your Lightning address, any amount.
+- With an invoice for a fixed amount.
+
+Notifications arrive in real time. Payments that landed while the phone was offline show up when it reconnects.
+
+## Remote wallets
+
+A remote wallet is any wallet that speaks NWC. Add as many as you like from the Lightning deck with **+ Add wallet**:
+
+| Option | What you get |
+|--------|--------------|
+| **Connect** | Paste a `nostr+walletconnect://…` string from Alby Hub, Primal or any NWC wallet. |
+| **LNCurl** | A new courtesy wallet created for you at [lncurl.lol](https://lncurl.lol). Good to start, move to your own later. |
+
+For each wallet you can set it as primary, pause it, rename it or remove it, and see its balance and connection string.
+
+## Withdraw links
+
+Scan, open or tap an `lnurlw:` link or tag ([LUD-03](/docs/standards/lud-03)) to pull sats into your wallet. The app creates the invoice through your remote wallet.

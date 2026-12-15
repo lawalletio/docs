@@ -1,10 +1,12 @@
 ---
-title: "Month 2: CI/CD + Client SDK + React Hooks"
-description: "Foundation phase: GitHub Actions, TypeScript SDK, React Hooks package."
+title: 'Month 2: CI/CD + Auth Flow Upgrade'
+description: 'Foundation phase: GitHub Actions CI/CD pipeline, security scanning, Vercel config, NIP-98 → JWT session auth migration.'
 ---
 
+import { CheckCircle2 } from 'lucide-react'
+
 **Period:** February 5 - March 5, 2026
-**Status:** In Progress
+**Status:** <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-4" /> Completed</span>
 **Depends on:** Month 1 (completed)
 
 ## Summary
@@ -65,15 +67,15 @@ With backend infrastructure, logging, auth, and testing delivered ahead of sched
 
 ### Hooks
 
-| Hook | Purpose | Features |
-|------|---------|----------|
-| `useAddress` | CRUD single lightning address | Create, fetch, update, delete |
-| `useAddresses` | List/search addresses | Pagination, filtering, search |
-| `useNWCConnection` | NWC wallet management | Connect, disconnect, status polling |
-| `usePayments` | Payment history | Real-time updates, filtering |
-| `useAuth` | Authentication | JWT + Nostr login, session state, logout |
-| `useWebhooks` | Webhook management | Subscribe, unsubscribe, list active |
-| `useWallet` | Wallet operations | Balance, send, receive, NWC status |
+| Hook               | Purpose                       | Features                                 |
+| ------------------ | ----------------------------- | ---------------------------------------- |
+| `useAddress`       | CRUD single lightning address | Create, fetch, update, delete            |
+| `useAddresses`     | List/search addresses         | Pagination, filtering, search            |
+| `useNWCConnection` | NWC wallet management         | Connect, disconnect, status polling      |
+| `usePayments`      | Payment history               | Real-time updates, filtering             |
+| `useAuth`          | Authentication                | JWT + Nostr login, session state, logout |
+| `useWebhooks`      | Webhook management            | Subscribe, unsubscribe, list active      |
+| `useWallet`        | Wallet operations             | Balance, send, receive, NWC status       |
 
 ### Technical
 
@@ -97,11 +99,11 @@ With backend infrastructure, logging, auth, and testing delivered ahead of sched
 
 ## Acceptance Criteria
 
-| Deliverable | Criteria | Priority |
-|-------------|----------|----------|
-| GitHub Actions | All jobs (lint, typecheck, test, build) pass on PRs | P0 |
-| Branch protection | `main` requires passing CI | P0 |
-| Client SDK | All endpoints covered, types generated, npm published | P0 |
-| React Hooks | 7 hooks, tests passing, npm published | P0 |
-| Hook tests | All 9 existing hooks have unit tests | P1 |
-| Coverage | 60%+ on /hooks and /lib | P1 |
+| Deliverable       | Criteria                                              | Priority |
+| ----------------- | ----------------------------------------------------- | -------- |
+| GitHub Actions    | All jobs (lint, typecheck, test, build) pass on PRs   | P0       |
+| Branch protection | `main` requires passing CI                            | P0       |
+| Client SDK        | All endpoints covered, types generated, npm published | P0       |
+| React Hooks       | 7 hooks, tests passing, npm published                 | P0       |
+| Hook tests        | All 9 existing hooks have unit tests                  | P1       |
+| Coverage          | 60%+ on /hooks and /lib                               | P1       |

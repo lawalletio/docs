@@ -63,7 +63,7 @@ interface Event {
 On successful check-in:
 1. Verify attendee identity (Nostr pubkey from LaWallet)
 2. Verify event is active (within time window)
-3. Issue badge to attendee's pubkey (see [Badges](./badges))
+3. Issue badge to attendee's pubkey (see [Badges](/docs/plugins/badges))
 4. Publish badge event to Nostr relays
 
 ## Technical Specification
@@ -155,12 +155,12 @@ CREATE TABLE event_checkins (
 
 - Events Plugin uses Badges Plugin to issue attendance badges
 - Badge templates are managed in Badges Plugin
-- See [Badges](./badges)
+- See [Badges](/docs/plugins/badges)
 
 ### Commerce Plugin
 
 - Event attendance badges can unlock merchant discounts
-- See [Commerce](./commerce)
+- See [Commerce](/docs/plugins/commerce)
 
 ## Security Considerations
 

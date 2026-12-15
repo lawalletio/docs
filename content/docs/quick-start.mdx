@@ -1,0 +1,66 @@
+---
+title: Quick start
+description: From nothing to ana@yourdomain in four steps.
+---
+
+<Steps>
+  <Step>
+    ### Install the server
+
+    <Tabs items={['Umbrel', 'Start9', 'Docker', 'Vercel']}>
+      <Tab value="Umbrel">
+        Install **LaWallet NWC** from the [Umbrel app store](https://apps.umbrel.com/app/lawallet-nwc). [Details](/docs/deploy/umbrel).
+      </Tab>
+      <Tab value="Start9">
+        Install **LaWallet NWC** from the [community marketplace](https://marketplace.start9.com/?registry=https:%2F%2Fcommunity-registry.start9.com%2F&id=lawallet-nwc). [Details](/docs/deploy/start9).
+      </Tab>
+      <Tab value="Docker">
+        ```bash
+        curl -fsSLO https://raw.githubusercontent.com/lawalletio/lawallet-nwc/main/docker-compose.hub.yml
+        ```
+
+        ```bash
+        curl -fsSLO https://raw.githubusercontent.com/lawalletio/lawallet-nwc/main/scripts/generate-deployment-env.sh && chmod +x generate-deployment-env.sh
+        ```
+
+        ```bash
+        ./generate-deployment-env.sh --mode compose --output .env && docker compose -f docker-compose.hub.yml up -d
+        ```
+
+        It serves on port `2288`. [Details](/docs/deploy/docker).
+      </Tab>
+      <Tab value="Vercel">
+        Deploy the webapp in one click and run the listener on an always-on host. [Details](/docs/deploy/vercel).
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step>
+    ### Claim it
+
+    Open `/admin` and sign in with Nostr, a passkey or a key. The first person to sign in becomes the admin. Enter your domain in the setup wizard. [First run](/docs/deploy/first-run).
+  </Step>
+  <Step>
+    ### Connect your domain
+
+    Make `https://yourdomain/.well-known/` reach the server: point the domain at it, or forward just that path from your current site. [Connect your domain](/docs/deploy/domain).
+  </Step>
+  <Step>
+    ### Claim an address and test it
+
+    Open `/wallet`, claim a name and connect a wallet (or take a courtesy LNCurl wallet). Then:
+
+    ```bash
+    curl https://yourdomain/.well-known/lnurlp/ana
+    ```
+
+    A `payRequest` means it works. Pay it from any Lightning wallet.
+  </Step>
+</Steps>
+
+## Next
+
+<Cards>
+  <Card title="Invite your people" href="/docs/wallet" description="The Android wallet, pointed at your server." />
+  <Card title="Issue Bolt cards" href="/docs/guides/bolt-cards" description="Tap-to-pay cards for your community." />
+  <Card title="Publish onchain and USDT" href="/docs/guides/lightning-addresses#receive-onchain-and-usdt-at-the-same-name" description="More ways to pay the same name." />
+</Cards>

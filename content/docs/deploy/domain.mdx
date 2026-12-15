@@ -1,0 +1,69 @@
+---
+title: Connect your domain
+description: Make ana@yourdomain resolve, whether the domain points at LaWallet or at another site.
+---
+
+Wallets find `ana@yourdomain.com` at `https://yourdomain.com/.well-known/lnurlp/ana`. Nostr clients look up the same name at `/.well-known/nostr.json`. Those paths must reach your LaWallet server over public HTTPS.
+
+Payments themselves go to the server's **endpoint**, so the domain only has to forward `/.well-known/`.
+
+## Option A: the domain points at LaWallet
+
+Point an `A` or `CNAME` record at your server and serve it over HTTPS. Nothing else to do.
+
+## Option B: the domain already hosts a website
+
+Keep your site and forward only `/.well-known/` to LaWallet. Replace `https://wallet.example.com` with your server's endpoint.
+
+<Tabs items={['Caddy', 'nginx', 'Vercel', 'Netlify', 'WordPress']}>
+  <Tab value="Caddy">
+    ```text
+    handle /.well-known/* {
+      reverse_proxy https://wallet.example.com
+    }
+    ```
+  </Tab>
+  <Tab value="nginx">
+    ```nginx
+    location /.well-known/ {
+      proxy_pass https://wallet.example.com/.well-known/;
+      proxy_set_header Host $host;
+    }
+    ```
+  </Tab>
+  <Tab value="Vercel">
+    In `vercel.json`:
+
+    ```json
+    {
+      "rewrites": [
+        { "source": "/.well-known/:path*", "destination": "https://wallet.example.com/.well-known/:path*" }
+      ]
+    }
+    ```
+  </Tab>
+  <Tab value="Netlify">
+    In `_redirects`:
+
+    ```text
+    /.well-known/*  https://wallet.example.com/.well-known/:splat  200
+    ```
+  </Tab>
+  <Tab value="WordPress">
+    Add a snippet to `functions.php`. See [WordPress](/docs/guides/wordpress).
+  </Tab>
+</Tabs>
+
+## Check it
+
+**Settings → Infrastructure** probes your domain, detects the platform it runs on and shows the snippet for it. From a terminal:
+
+```bash
+curl https://yourdomain.com/.well-known/lnurlp/ana
+```
+
+A working address answers with JSON containing `"tag":"payRequest"`.
+
+<Callout title="Running on a home node?">
+  Umbrel and Start9 apps are reachable on your LAN and over Tor. Other people's wallets resolve addresses over the public internet, so expose the server through a tunnel or a reverse proxy first.
+</Callout>

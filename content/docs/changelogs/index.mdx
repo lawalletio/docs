@@ -1,10 +1,37 @@
 ---
-title: Changelogs
-description: Detailed monthly changelogs for the LaWallet NWC project.
+title: Changelog
+description: What changed in each release of the LaWallet server and the Android wallet.
 ---
 
-## Changelogs
+Full notes for every release are on GitHub:
 
-Detailed commit-level changelogs for each development period.
+- Server: [lawallet-nwc releases](https://github.com/lawalletio/lawallet-nwc/releases)
+- Android: [android-wallet releases](https://github.com/lawalletio/android-wallet/releases)
 
-- [Month 1](./month-1) — January 5 - February 5, 2026 (118 files changed, 66 commits, 18 PRs)
+## Server
+
+| Version | Date | Highlights |
+|---------|------|------------|
+| Next | | Single-use withdraw links (LUD-03), on `main` |
+| 2.12.0 | 2026-12-12 | Onchain bitcoin → ARS (Bull Bitcoin, payjoin). USDT → ARS via Wapu. Receive USDT on Polygon at an address. NIP-39 identity claims. Security headers. |
+| 2.11.0 | 2026-12-01 | Silent payment addresses and BOLT12 offers per address over BIP-353 DNS. Integrations redesign. Wallet custody options. |
+| 2.10.0 | 2026-11-23 | Email sign-in. Integrations and swaps (Bull Bitcoin, Wapu). SDK moved to `@lawallet/sdk`. |
+| 2.9.0 | 2026-10-22 | Account recovery by card. Native-app links. |
+| 2.8.0 | 2026-10-12 | Stability and speed. Data retention on by default. |
+| 2.7.2 | 2026-10-08 | First address free. MCP server for AI agents. |
+| 2.7.0 | 2026-09-19 | Zap receipts for every NWC wallet. Vouchers. Alby Hub sub-accounts removed. Node 24. |
+| 2.3.0 | 2026-08-06 | Receive forwarding and wallet notifications. |
+| 2.0.0 | 2026-07-23 | Passkey login. |
+| 1.1.0 | 2026-07-06 | The NWC payment listener goes live. |
+| 1.0.0 | 2026-06-20 | Card activation QRs. LNCurl wallets on demand. |
+
+## Android
+
+| Version | Date | Highlights |
+|---------|------|------------|
+| 1.10.0 | 2026-12-12 | USDT on Tron and Polygon. Cash out to pesos from onchain and USDT. Live prices. |
+| 1.9.1 | 2026-12-02 | Silent payments, payjoin and ₿names onchain. |
+
+## Grant period
+
+- [Month 1 changelog](/docs/changelogs/month-1): January 5 to February 5, 2026.

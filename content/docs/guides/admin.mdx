@@ -1,0 +1,40 @@
+---
+title: Admin dashboard
+description: Run your community from /admin. What each page does, and who can see it.
+---
+
+The dashboard lives at `/admin` on your server. Sign in with Nostr, a passkey or email.
+
+## Pages
+
+| Page | What you do there |
+|------|-------------------|
+| **Home** | Users, volume and the setup checklist |
+| **Users** | Everyone who signed in, their addresses and payments. Set roles. |
+| **Addresses** | Every Lightning address, with the protocols it supports. Register new ones. |
+| **Remote wallets** | The NWC wallets behind each address, their balance and forwarding |
+| **Connections** | A map of addresses, wallets and cards |
+| **Cards** | Your Bolt card fleet: designs, activation, wipe. See [Bolt cards](/docs/guides/bolt-cards). |
+| **Withdraw links** | Single-use links that pay out sats. See [Withdraw links](/docs/guides/withdraw-links). |
+| **Vouchers** | Your voucher stash and its settings |
+| **Swaps** | Lightning → ARS transfers to any Argentine bank. See [Cash out](/docs/guides/cash-out). |
+| **Integrations** | Bull Bitcoin, Wapu, Vercel DNS, Cloudflare DNS and more |
+| **Activity** | The activity log, matched to server logs by request id |
+| **NWC Listener** | Live relay connections, events and webhook deliveries |
+| **Tools** | Look up any invoice, run community polls |
+| **Settings** | Infrastructure, Branding, Wallet, NWC Services, Backup & Restore |
+
+## Roles
+
+| Role | Can |
+|------|-----|
+| **Admin** | Everything. The first person to sign in gets it. |
+| **Operator** | Manage cards, designs and addresses. Can't change settings or roles. |
+| **Viewer** | Read everything, change nothing. For auditors. |
+| **User** | Only their own wallet and addresses, at `/wallet`. |
+
+Change someone's role from **Users**. Each role includes the ones below it.
+
+## Backup and restore
+
+**Settings → Backup & Restore** exports the whole server to a file and imports it into a fresh install. Keep exports as safe as the server itself: they contain secrets.

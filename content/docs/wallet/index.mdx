@@ -1,0 +1,68 @@
+---
+title: Android wallet
+description: One app for Lightning, onchain and USDT. Your keys stay on your phone.
+---
+
+LaWallet for Android is a wallet for every day. It pays over Lightning through your own remote wallet, holds onchain bitcoin with keys on the phone, and keeps USDT on Tron and Polygon.
+
+<Cards>
+  <Card title="Lightning" href="/docs/wallet/lightning" description="Address, invoices, remote wallets over NWC." />
+  <Card title="Onchain" href="/docs/wallet/onchain" description="Silent payments, payjoin, ₿names, multisig." />
+  <Card title="USDT" href="/docs/wallet/usdt" description="Self-custody dollars on Tron and Polygon." />
+  <Card title="Cash out to pesos" href="/docs/wallet/cash-out" description="Send to any bank alias or CBU/CVU." />
+</Cards>
+
+## Install
+
+Android 9 or newer. Pick one:
+
+<Tabs items={['Zapstore', 'APK from GitHub']}>
+  <Tab value="Zapstore">
+    Open [Zapstore](https://zapstore.dev), search for **LaWallet** and install. It installs the `arm64` build.
+  </Tab>
+  <Tab value="APK from GitHub">
+    Download the APK from [GitHub releases](https://github.com/lawalletio/android-wallet/releases):
+
+    | File | For |
+    |------|-----|
+    | `lawallet-<version>-arm64-v8a.apk` | Most phones |
+    | `lawallet-<version>-universal.apk` | Any phone, larger download |
+    | `armeabi-v7a`, `x86_64` | Older phones, emulators |
+
+    Check the file against `SHA256SUMS.txt` in the same release. Installs from these APKs update themselves in the app.
+  </Tab>
+</Tabs>
+
+## Sign up
+
+<Steps>
+  <Step>
+    ### Create or bring a Nostr identity
+
+    Generate a new key (the app asks you to confirm you saved it), use a passkey, import an `nsec` or hex key, or sign with an external signer app such as Amber (NIP-55).
+  </Step>
+  <Step>
+    ### Get a Lightning wallet
+
+    New accounts get a courtesy [LNCurl](https://lncurl.lol) wallet over Nostr Wallet Connect. You can connect your own wallet later.
+  </Step>
+  <Step>
+    ### Claim your address
+
+    Check that a name is free and claim it, for example `ana@lawallet.io`. Some instances charge a small Lightning payment to register.
+  </Step>
+</Steps>
+
+## Choose your server
+
+The app talks to a LaWallet server, `https://beta.lawallet.io` by default. Change it under **Settings → Instance** to use [your own](/docs/deploy).
+
+<Callout title="The server never holds your payments">
+  Lightning payments go straight to your remote wallet over NIP-47. Onchain and USDT keys are created on the phone and kept in the Android Keystore.
+</Callout>
+
+## Privacy
+
+Crash reporting is opt-in and off by default. No ads, no analytics. Read the [privacy policy](https://github.com/lawalletio/android-wallet/blob/main/PRIVACY.md).
+
+The app is open source, MIT licensed: [lawalletio/android-wallet](https://github.com/lawalletio/android-wallet).

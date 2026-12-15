@@ -1,0 +1,45 @@
+---
+title: Withdraw links
+description: Send a fixed amount of sats as a single-use link or QR anyone can claim.
+---
+
+<Callout title="New">On `main` now, in the next release after v2.12.0.</Callout>
+
+A withdraw link is a voucher you can share: an amount, an expiry and a QR. Whoever opens it claims the sats once, into any Lightning wallet. Use them for gifts, bounties and printed vouchers.
+
+## Create one
+
+1. Open **Withdraw links** in the dashboard and choose **New link**.
+2. Pick the wallet that pays. For NWC it needs `pay_invoice` permission.
+3. Set the amount, the expiry (one hour to 30 days, or a date) and an optional note.
+4. Share the QR or the link.
+
+<Callout type="warn" title="The link is the money">
+  Anyone who has it can claim it. Share it only with the person it's for.
+</Callout>
+
+Nothing is set aside when you create a link. The sats, plus routing fees, leave your wallet only when someone claims it.
+
+## Claiming
+
+The link opens a page with the amount, your note and a countdown. The recipient can claim:
+
+- **With LaWallet**: sign in or create a wallet, then pick where it lands.
+- **To an address or invoice**: paste or scan it. An invoice must be for the exact amount.
+- **From any wallet**: the page shows an LNURL-withdraw QR ([LUD-03](/docs/standards/lud-03)).
+
+Opening or previewing the link never claims it.
+
+## States
+
+| State | Meaning |
+|-------|---------|
+| Live | Waiting to be claimed |
+| Paying | A claim won and its payment is on the way |
+| Claimed | Paid. Final. |
+| Expired | Not claimed in time. Nothing was sent. |
+| Reclaimed | You cancelled it. Nothing was sent. |
+
+A link is paid exactly once. If an attempt fails before anything is sent, it stays claimable.
+
+To cancel, choose **Reclaim** on a live or expired link.

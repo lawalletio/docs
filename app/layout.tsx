@@ -1,36 +1,36 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import { SandPackCSS } from '@/components/sandpack-styles';
 import './global.css';
-import { Inter } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
-const inter = Inter({
-  subsets: ['latin'],
-});
+const sans = Geist({ subsets: ['latin'], variable: '--font-geist' });
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://docs.lawallet.io'),
   title: {
-    default: 'LaWallet NWC Docs',
-    template: '%s | LaWallet NWC',
+    default: 'LaWallet docs',
+    template: '%s · LaWallet docs',
   },
   description:
-    'Open-source Lightning Address platform with Nostr Wallet Connect. Interactive documentation with live examples.',
+    'Run LaWallet and build on it. Lightning addresses on your own domain, and a wallet for onchain, Lightning and USDT. Open source.',
+  openGraph: { siteName: 'LaWallet docs', type: 'website' },
+  twitter: { card: 'summary_large_image' },
 };
+
+export const viewport: Viewport = { themeColor: '#0A0A0A', colorScheme: 'dark' };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.className} suppressHydrationWarning>
-      <head>
-        <SandPackCSS />
-        <link rel="icon" href="/logos/lawallet.svg" type="image/svg+xml" />
-      </head>
+    <html
+      lang="en"
+      className={`dark ${sans.variable} ${mono.variable}`}
+      style={{ colorScheme: 'dark' }}
+      suppressHydrationWarning
+    >
       <body className="flex flex-col min-h-screen">
-        <RootProvider
-          theme={{
-            defaultTheme: 'dark',
-          }}
-        >
+        <RootProvider theme={{ forcedTheme: 'dark', defaultTheme: 'dark', enableSystem: false }}>
           {children}
         </RootProvider>
       </body>

@@ -1,0 +1,41 @@
+---
+title: Bolt cards
+description: Issue NFC cards that pay with a tap. Design them, write them, activate them.
+---
+
+A [Bolt card](/docs/standards/boltcard) is an NTAG424 DNA card. Each tap gives a fresh, signed link that the server checks before it pays from the cardholder's wallet.
+
+## Issue a card
+
+<Steps>
+  <Step>
+    ### Design it
+
+    From **Cards**, create a design with your artwork, or import a set of designs.
+  </Step>
+  <Step>
+    ### Create and write it
+
+    Create a card on a design. Its page shows a single-use programming QR: scan it with the BoltCard NFC Card Creator app to write the keys onto a fresh NTAG424 card.
+  </Step>
+  <Step>
+    ### Hand it over
+
+    Print or share the card's **activation QR**. The holder scans it, signs in or creates a wallet, and the card is theirs. Activation codes work once.
+  </Step>
+</Steps>
+
+## Manage the fleet
+
+- See every card, its owner and its transactions.
+- Reset a card so it can be programmed again. A card that has been tapped is locked until you reset it.
+- Offer a **sats bonus** on activation under **Settings → Wallet**.
+- Cards can be topped up by paying them like an address.
+
+## Test without a card
+
+Admins can simulate taps at **Admin → Emulator**.
+
+## Where cards can pay
+
+Any point of sale that reads Bolt cards. The [Android wallet](/docs/wallet/nfc) can charge one on its invoice screen.

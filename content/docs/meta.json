@@ -1,3 +1,22 @@
 {
-  "pages": ["index", "getting-started", "architecture", "standards", "guides", "api-reference", "plugins", "integrations", "roadmap", "changelogs", "reports", "opensats"]
+  "pages": [
+    "---Start---",
+    "index",
+    "quick-start",
+    "deploy",
+    "---Use---",
+    "wallet",
+    "guides",
+    "---Build---",
+    "build",
+    "api-reference",
+    "standards",
+    "architecture",
+    "---Project---",
+    "changelogs",
+    "roadmap",
+    "reports",
+    "opensats",
+    "plugins"
+  ]
 }

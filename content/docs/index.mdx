@@ -1,35 +1,49 @@
 ---
-title: LaWallet NWC
-description: Current implementation, setup, and roadmap for LaWallet NWC.
+title: Introduction
+description: Lightning addresses on your own domain, and a wallet for onchain, Lightning and USDT. Open source.
 ---
 
-## Welcome
+LaWallet gives your family, friends or community a name like `ana@yourclub.org`, on a server you run. No company in the middle.
 
-LaWallet NWC is a pre-alpha Next.js application for Lightning Address management, NFC card flows, and Nostr Wallet Connect.
+## One address. Three layers.
 
-The current repository is focused on:
+<div className="not-prose my-6 grid gap-3 sm:grid-cols-3">
+  <a href="/docs/wallet/lightning" data-tone="ln" className="lw-card block p-5">
+    <span className="lw-label">Lightning</span>
+    <p className="mt-3 font-bold">Sats in a second.</p>
+    <p className="mt-1 text-sm text-white/60">Pay and get paid at your address, through a wallet you control.</p>
+  </a>
+  <a href="/docs/wallet/onchain" data-tone="btc" className="lw-card block p-5">
+    <span className="lw-label">Onchain</span>
+    <p className="mt-3 font-bold">Private onchain.</p>
+    <p className="mt-1 text-sm text-white/60">Silent payments to `₿ana@yourclub.org`. Keys on your phone.</p>
+  </a>
+  <a href="/docs/wallet/usdt" data-tone="usdt" className="lw-card block p-5">
+    <span className="lw-label">USDT</span>
+    <p className="mt-3 font-bold">Dollars, same name.</p>
+    <p className="mt-1 text-sm text-white/60">Self-custody USDT, and cash out to any bank in pesos.</p>
+  </a>
+</div>
 
-- JWT session issuance backed by NIP-98 authentication
-- Lightning address assignment and LUD-16 pay responses for NWC-backed users
-- Card, card-design, settings, and remote-connection APIs
-- Optional Alby Hub sub-account provisioning during user creation
+## What's in it
 
-The broader product vision in the roadmap still includes redirect-based onboarding, courtesy NWC provisioning, NIP-05, webhook delivery, and additional service containers. Those items are documented as planned work, not current behavior.
+| Piece | For | Start here |
+|-------|-----|------------|
+| **Server** (`lawallet-nwc`) | Communities. Addresses on your domain, an admin dashboard, a web wallet, Bolt cards, withdraw links and cash-out. | [Deploy](/docs/deploy) |
+| **Android wallet** | Everyone. Lightning, onchain and USDT in one app. | [Android wallet](/docs/wallet) |
+| **SDK** (`@lawallet/sdk`) | Developers. A client and React hooks for any server. | [SDK](/docs/build/sdk) |
 
-## Quick Links
+The server never holds your users' sats. Each address is routed to a **remote wallet** the user controls, over [Nostr Wallet Connect](/docs/standards/nip-47). Onchain and USDT keys live on the phone.
 
-- [Getting Started](/docs/getting-started) — Local setup and current app surface
-- [Architecture](/docs/architecture) — Current implementation and target topology
-- [Standards](/docs/standards) — LNURL, Nostr, Boltcard and NFC specs, with app support
-- [Guides](/docs/guides) — Current auth/testing docs and SDK roadmap notes
-- [API Reference](/docs/api-reference) — Current REST endpoints in `lawallet-nwc`
-- [Plugins](/docs/plugins) — Events, Badges, Commerce proposals
-- [Roadmap](/docs/roadmap) — 6-month development timeline
+## Where to go
 
-## Open Standards
+<Cards>
+  <Card title="Quick start" href="/docs/quick-start" description="Your first address, on your own domain." />
+  <Card title="Deploy" href="/docs/deploy" description="Umbrel, Start9, Docker or Vercel." />
+  <Card title="Guides" href="/docs/guides/admin" description="Run your community from the dashboard." />
+  <Card title="API reference" href="/docs/api-reference" description="Every route, with a live playground." />
+</Cards>
 
-See [Standards](/docs/standards) for every protocol LaWallet uses (LNURL, Nostr, Boltcard, NFC), with links to the specs.
+## Open source
 
-## Funded by
-
-[OpenSats](https://opensats.org) — Fifteenth Wave of Bitcoin Grants (December 2025).
+Everything is MIT licensed and on [GitHub](https://github.com/lawalletio). LaWallet is funded by an [OpenSats grant](/docs/opensats).

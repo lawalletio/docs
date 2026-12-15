@@ -1,0 +1,20 @@
+---
+title: NFC and cards
+description: Charge Bolt cards, pull from withdraw tags and pay a point of sale with a tap.
+---
+
+## Charge a Bolt card
+
+On the invoice screen, tap a [Bolt card](/docs/standards/boltcard) to the back of the phone. The card pays the invoice on screen.
+
+## Withdraw tags
+
+Anywhere else in the app, tapping an LNURL-withdraw tag opens the withdraw flow ([LUD-03](/docs/standards/lud-03)).
+
+## Pay a point of sale
+
+Tap the phone to a POS showing a charge. If the app is closed, the tap wakes it up and it reads the invoice from the POS. See [Android HCE](/docs/standards/android-hce) and [reader mode](/docs/standards/android-reader-mode) for how it works.
+
+## Your cards
+
+List the cards linked to your account, turn tap payments on or off, link a card to the wallet, or activate a new one from its QR. Cards are issued by your server's admin, see [Bolt cards](/docs/guides/bolt-cards).

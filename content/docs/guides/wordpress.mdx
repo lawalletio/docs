@@ -1,14 +1,14 @@
 ---
-title: "WordPress Integration"
-description: "Proxy Lightning Address resolution from your WordPress domain to LaWallet NWC."
+title: WordPress
+description: Keep your WordPress site and serve Lightning addresses on the same domain.
 ---
 
-Make sure to replace `lawallet.example.com` with your lawallet domain.
+If `yourclub.org` runs WordPress, forward Lightning address lookups to your LaWallet server with a snippet. See [Connect your domain](/docs/deploy/domain) for other platforms.
 
-You need to add the following script to you `functions.php` file.
+Add this to your theme's `functions.php`, and replace `https://wallet.example.com` with your server's endpoint. Then save **Settings → Permalinks** once so WordPress picks up the new rule.
 
 ```php
-define('REMOTE_DOMAIN', 'https://lawallet.example.com'); // change this
+define('REMOTE_DOMAIN', 'https://wallet.example.com'); // change this
 
 add_action('init', function () {
   add_rewrite_rule('^\.well-known/lnurlp/([^/?]+)$', 'index.php?lnurlp_user=$matches[1]', 'top');
