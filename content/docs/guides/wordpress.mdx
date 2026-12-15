@@ -1,0 +1,60 @@
+---
+title: WordPress
+description: Keep your WordPress site and serve Lightning addresses on the same domain.
+---
+
+If `yourclub.org` runs WordPress, forward Lightning address lookups to your LaWallet server with a snippet. See [Connect your domain](/docs/deploy/domain) for other platforms.
+
+Add this to your theme's `functions.php`, and replace `https://wallet.example.com` with your server's endpoint. Then save **Settings → Permalinks** once so WordPress picks up the new rule.
+
+```php
+define('REMOTE_DOMAIN', 'https://wallet.example.com'); // change this
+
+add_action('init', function () {
+  add_rewrite_rule('^\.well-known/lnurlp/([^/?]+)$', 'index.php?lnurlp_user=$matches[1]', 'top');
+});
+
+add_filter('query_vars', function ($vars) {
+  $vars[] = 'lnurlp_user';
+  return $vars;
+});
+
+add_action('template_redirect', function () {
+  $user = get_query_var('lnurlp_user');
+  if (!$user) return;
+
+  $url = rtrim(REMOTE_DOMAIN, '/') . '/.well-known/lnurlp/' . rawurlencode($user);
+
+  if (!empty($_SERVER['QUERY_STRING'])) {
+    $url .= (strpos($url, '?') === false ? '?' : '&') . $_SERVER['QUERY_STRING'];
+  }
+
+  $resp = wp_remote_get($url, ['timeout' => 8]);
+
+  if (is_wp_error($resp)) {
+    status_header(502);
+    wp_die('Upstream fetch failed');
+  }
+
+  $status  = wp_remote_retrieve_response_code($resp) ?: 200;
+  $body    = wp_remote_retrieve_body($resp);
+  $headers = wp_remote_retrieve_headers($resp);
+
+  if (!headers_sent()) {
+    if (!empty($headers['content-type'])) {
+      header('Content-Type: ' . $headers['content-type']);
+    } else {
+      header('Content-Type: application/json; charset=utf-8');
+    }
+    foreach (['cache-control','expires','etag','last-modified'] as $h) {
+      if (!empty($headers[$h])) {
+        header($h . ': ' . $headers[$h], true);
+      }
+    }
+    status_header($status);
+  }
+
+  echo $body;
+  exit;
+});
+```

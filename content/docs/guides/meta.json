@@ -1,1 +1,1 @@
-{ "title": "Guides", "pages": ["index", "sdk", "jwt-authentication", "testing"] }
+{ "title": "Guides", "pages": ["admin", "lightning-addresses", "remote-wallets", "bolt-cards", "withdraw-links", "cash-out", "ai-agents", "wordpress"] }

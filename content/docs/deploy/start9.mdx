@@ -1,0 +1,37 @@
+---
+title: Start9
+description: Install LaWallet on StartOS from the community marketplace.
+---
+
+The StartOS package runs the webapp, the payment listener and its own PostgreSQL database. No other service is required, and there is nothing to configure in StartOS.
+
+<Steps>
+  <Step>
+    ### Install
+
+    Open **LaWallet NWC** in the [Start9 community marketplace](https://marketplace.start9.com/?registry=https:%2F%2Fcommunity-registry.start9.com%2F&id=lawallet-nwc) and install it. It runs on x86_64 and ARM.
+  </Step>
+  <Step>
+    ### Open the web UI
+
+    Start the service and open its **Web UI** interface. The admin dashboard is at `/admin` and the wallet at `/wallet`.
+  </Step>
+  <Step>
+    ### Become the admin
+
+    The first person to sign in becomes the root admin. See [First run](/docs/deploy/first-run).
+  </Step>
+  <Step>
+    ### Point your domain
+
+    Set your domain under **Settings → Infrastructure**, then [route it](/docs/deploy/domain) to the service.
+  </Step>
+</Steps>
+
+## Backups
+
+StartOS backups include a dump of the database and the app's data folder. They contain the Nostr keys the server holds for its users, in recoverable form. Keep backups as safe as the server.
+
+## Sideload
+
+Prefer to install a package file? `.s9pk` files are published on [lawalletio/lawallet-startos](https://github.com/lawalletio/lawallet-startos). They share the package id with the marketplace listing, so either can update the other in place.

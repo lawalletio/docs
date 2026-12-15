@@ -1,10 +1,12 @@
 ---
-title: "Month 3: Admin Dashboard + Nostr Login + E2E"
-description: "Enhancement phase: admin UI, NIP-07/NIP-46 login, Playwright testing."
+title: 'Month 3: Admin Dashboard Enhancement + Nostr Login + E2E'
+description: 'Enhancement phase: admin UI, NIP-07/NIP-46 login, Playwright testing.'
 ---
 
+import { CheckCircle2 } from 'lucide-react'
+
 **Period:** March 5 - April 5, 2026
-**Status:** Planned
+**Status:** <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-4" /> Completed</span>
 **Depends on:** Month 2 (SDK + Hooks)
 
 ## Summary
@@ -106,13 +108,13 @@ The admin dashboard already has a functional base (cards, designs, addresses, se
 
 ## Acceptance Criteria
 
-| Deliverable | Criteria | Priority |
-|-------------|----------|----------|
-| User management | User list, role editing, search/filter working | P0 |
-| Activity monitor | Transaction feed with filters | P1 |
-| Logs panel | Log viewer with level filtering | P1 |
-| NIP-07 login | Browser extension login working | P0 |
-| NIP-46 login | Remote signing login working | P1 |
-| Address enhancements | Create wizard, redirects, bulk ops | P0 |
-| Frontend cleanup | Component audit complete, hooks consumed | P1 |
-| E2E setup | Playwright running in CI, smoke tests passing | P1 |
+| Deliverable          | Criteria                                       | Priority |
+| -------------------- | ---------------------------------------------- | -------- |
+| User management      | User list, role editing, search/filter working | P0       |
+| Activity monitor     | Transaction feed with filters                  | P1       |
+| Logs panel           | Log viewer with level filtering                | P1       |
+| NIP-07 login         | Browser extension login working                | P0       |
+| NIP-46 login         | Remote signing login working                   | P1       |
+| Address enhancements | Create wizard, redirects, bulk ops             | P0       |
+| Frontend cleanup     | Component audit complete, hooks consumed       | P1       |
+| E2E setup            | Playwright running in CI, smoke tests passing  | P1       |

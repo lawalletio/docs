@@ -7,6 +7,6 @@ description: Server-to-server payment notification. Still an open proposal.
 
 A third party registers a webhook. The LNURL server calls it when a `payRequest` invoice gets paid. No polling, no relays.
 
-**In LaWallet:** early support in the platform for integrations (shops, bots) that need a callback.
+**In LaWallet:** not yet. The listener already delivers signed payment webhooks; LUD-22 support is planned on top of it. Today, per-wallet [notifications](/docs/guides/remote-wallets) cover the same need.
 
 <Card title="LUD-22 proposal" href="https://github.com/lnurl/luds/pull/122" description="lnurl/luds pull request 122" />

@@ -11,9 +11,9 @@ description: Every open protocol LaWallet speaks, and which app supports it.
   <Card title="NIP-57 · Zaps" href="/docs/standards/nip-57" description="Asynchronous payment verification" />
   <Card title="LUD-12 · Comments" href="/docs/standards/lud-12" description="A message with the payment" />
   <Card title="LUD-06 · Image + Description" href="/docs/standards/lud-06" description="What the payer sees" />
-  <Card title="LUD-22 · Webhooks (Draft)" href="/docs/standards/lud-22" description="Webhook payment verification" />
+  <Card title="LUD-22 · Webhooks (Draft)" href="/docs/standards/lud-22" description="Webhook payment verification, planned" />
   <Card title="BOLT11 · Invoice" href="/docs/standards/bolt11" description="Regular invoice" />
-  <Card title="BOLT12 · Offers (Soon)" href="/docs/standards/bolt12" description="Reusable invoice, custom amount" />
+  <Card title="BOLT12 · Offers" href="/docs/standards/bolt12" description="Reusable invoice, published over BIP-353" />
 </Cards>
 
 ## NFC
@@ -38,9 +38,19 @@ description: Every open protocol LaWallet speaks, and which app supports it.
   <Card title="NIP-05 · Identity" href="/docs/standards/nip-05" description="name@domain → pubkey" />
 </Cards>
 
+## Onchain
+
+Used by the [Android wallet](/docs/wallet/onchain), and published per address by the platform.
+
+<Cards>
+  <Card title="BIP-352 · Silent payments" href="https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki" description="One reusable address, a fresh output every time" />
+  <Card title="BIP-353 · ₿names" href="https://github.com/bitcoin/bips/blob/master/bip-0353.mediawiki" description="₿user@domain, resolved over DNSSEC" />
+  <Card title="Payjoin · BIP-77, BIP-78" href="https://payjoin.org" description="Sender and receiver both add inputs" />
+</Cards>
+
 ## Support
 
-✅ supported · 🧪 draft · 🔜 soon · — not used
+✅ supported · 🔜 planned · — not used
 
 | Standard | Platform | Android | iOS | POS |
 |----------|:-:|:-:|:-:|:-:|
@@ -49,9 +59,9 @@ description: Every open protocol LaWallet speaks, and which app supports it.
 | [NIP-57](/docs/standards/nip-57) | ✅ | — | — | — |
 | [LUD-12](/docs/standards/lud-12) | ✅ | ✅ | ✅ | — |
 | [LUD-06](/docs/standards/lud-06) | ✅ | ✅ | ✅ | ✅ |
-| [LUD-22](/docs/standards/lud-22) | 🧪 | — | — | — |
+| [LUD-22](/docs/standards/lud-22) | 🔜 | — | — | — |
 | [BOLT11](/docs/standards/bolt11) | ✅ | ✅ | ✅ | ✅ |
-| [BOLT12](/docs/standards/bolt12) | 🔜 | 🔜 | 🔜 | 🔜 |
+| [BOLT12](/docs/standards/bolt12) | ✅ ³ | 🔜 | 🔜 | 🔜 |
 | [LUD-03](/docs/standards/lud-03) | ✅ | ✅ | ✅ | ✅ |
 | [Boltcard](/docs/standards/boltcard) | ✅ | ✅ | ✅ | ✅ |
 | [Android HCE](/docs/standards/android-hce) | — | ✅ | — | ✅ |
@@ -63,6 +73,6 @@ description: Every open protocol LaWallet speaks, and which app supports it.
 | [NIP-98](/docs/standards/nip-98) | ✅ | ✅ | ✅ | ✅ |
 | [NIP-05](/docs/standards/nip-05) | ✅ | — | — | ✅ |
 
-¹ Core NFC reader session. ² Uses an external signer app (NIP-55) instead.
+¹ Core NFC reader session. ² Uses an external signer app (NIP-55) instead. ³ Publishes an existing offer over BIP-353.
 
 Platform = [lawallet-nwc](https://github.com/lawalletio/lawallet-nwc).

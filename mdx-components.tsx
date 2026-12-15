@@ -1,17 +1,15 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
 import type { MDXComponents } from 'mdx/types';
-import {
-  SandpackExample,
-  SandpackLive,
-  SandpackCodeOnly,
-} from '@/components/sandpack-wrapper';
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     ...defaultMdxComponents,
-    SandpackExample,
-    SandpackLive,
-    SandpackCodeOnly,
+    Tab,
+    Tabs,
+    Step,
+    Steps,
     ...components,
   };
 }

@@ -1,18 +1,52 @@
 ---
-title: "Roadmap"
-description: "6-month development timeline for LaWallet NWC, funded by OpenSats."
+title: 'Roadmap'
+description: '8-month development timeline for LaWallet NWC (Dec 2025 – Sep 2026).'
 ---
 
-## 6-Month Development Timeline
+import { CheckCircle2, Loader2, CircleDashed } from 'lucide-react'
 
-| Month | Phase | Status | Key Deliverables |
-|-------|-------|--------|------------------|
-| 1 | Foundation | **Completed** | Testing infra, error handling, config, logging, auth (JWT+RBAC), security middleware, validation, Next.js 16 |
-| 2 | Foundation | **In Progress** | GitHub Actions CI/CD, TypeScript Client SDK, React Hooks package, hook tests |
-| 3 | Enhancement | Planned | Admin Dashboard enhancement, NIP-07/NIP-46 Nostr login, frontend cleanup, Playwright E2E |
-| 4 | Enhancement | Planned | **User Dashboard** (profile, npub/NIP-05, preferences), Courtesy NWC via [lncurl](https://github.com/rolznz/lncurl), wallet polish, white-label |
-| 5 | Expansion | Planned | LUD-16/21/22, NIP-57 zaps, NWC Payment Listener (new container), alias/redirect, SDK update |
-| 6 | Expansion | Planned | Documentation, deployment (Vercel/Netlify/Umbrel/Start9/Docker), security prep |
+export const StatusDone = () => (
+  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400">
+    <CheckCircle2 className="size-4" /> Completed
+  </span>
+)
+export const StatusInProgress = ({ presentation }) => (
+  <span className="flex flex-col items-start gap-0.5">
+    <span className="inline-flex items-center gap-1.5 font-semibold text-amber-600 dark:text-amber-400">
+      <Loader2 className="size-4 animate-spin" /> In Progress
+    </span>
+    {presentation && (
+      <a
+        href={presentation}
+        target="_blank"
+        rel="noopener"
+        className="text-[11px] text-fd-muted-foreground hover:text-amber-600 dark:hover:text-amber-400 hover:underline underline-offset-2"
+      >
+        📊 Presentation →
+      </a>
+    )}
+  </span>
+)
+export const StatusPlanned = () => (
+  <span className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+    <CircleDashed className="size-4" /> Planned
+  </span>
+)
+
+## 8-Month Development Timeline
+
+The timeline runs from December 2025 to September 2026. The phases progress from foundation (M1–M2) through enhancement (M3–M4) and expansion (M5–M6) to monetization and intelligence (M7–M8).
+
+| Month | Phase                        | Status                                        | Key Deliverables                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----- | ---------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Foundation                   | <StatusDone />    | Vitest + MSW + 154 integration tests, error hierarchy, Zod env + input validation, Pino logging, JWT auth + RBAC (4 roles), rate limiting + request limits, Next.js 16 + ESLint 9                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 2     | Foundation                   | <StatusDone /> | GitHub Actions CI/CD pipeline, security scanning + coverage thresholds, Vercel config, NIP-98 → JWT session auth migration                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 3     | Enhancement                  | <StatusDone /> | Figma-based admin dashboard rebuild (Home/Users/Activity/Cards/Settings + shadcn/ui), responsive/mobile layout, multi-tab Settings (Branding/Wallet/Infrastructure), 8-preset theme system, branding image uploads, domain claim onboarding wizard, `lawallet.io` landing repo split, v0.9.0 release                                                                                                                                                                                                                                                                               |
+| 4     | Enhancement                  | <StatusDone />    | Monorepo migration (pnpm + Turborepo, 3 apps + 3 packages), full Admin Dashboard E2E (Cards/Designs + BoltCard QR/NFC), schema rewrite (LightningAddress 1→N + NWCConnection, IDLE/ALIAS/NWC modes), user-facing Wallet (onboarding, Send/Receive/Scan, offline cache), system-wide Activity Log + SSE, LUD-12/16/21 compliance, OpenAPI 3.1 + Scalar Playground, docs site overhaul, v0.10.0 release                                                                                                                                                                              |
+| 5     | Expansion                    | <StatusDone />    | **Remote Wallets first** (named `RemoteWallet` model + NWC driver; LND / CLN / BTCPay deferred), then Card System Apps (B.0 QR-based JWT login → `card-installer` Android bulk-writes/initializes cards → `card-manager` prints the Activation QR), Platform Polish (full NIP-05, relay picker, user data cache, onboarding v2 with infra-aware `.well-known` rewrites, customizable domain landing, admin home redesign, dashboard cache, PWA, bug fixes)                                                                                                                         |
+| 6     | Expansion                    | <StatusDone />    | **NWC Payment Listener** promoted to a live transport service (relay pool, HMAC webhooks, missed-event recovery, never-drop retry), **card activation flow** (SIMPLE cards + ONE_TIME QRs: mint / rescue + end-user `/wallet/activate` claim UI), **deploy targets** (multi-arch Docker Hub + Umbrel + Start9), **Backup & Restore**, listener dashboard + hardening, expanded wallet settings. **Deferred to M7:** MASTER card account-share (FOREVER QRs), NWC Proxy Lite, full LUD-16/21/22 + NIP-57 closeout, `@lawallet-nwc/react`, WordPress plugin, Resend, Nostr scheduler |
+| 7     | Monetization & Communication | <StatusInProgress />                          | **Carried over from M6** (MASTER account-share, NWC Proxy Lite, compliance closeout, `@lawallet-nwc/react`, WordPress plugin, Resend, Nostr scheduler), then **Subscription Manager** (paid tiers, monthly/one-time), perks (vanity LN address, email-to-Nostr bridge, sat allowance), **Nostr Chat DMs** (NIP-17/44), operator → user broadcast, **i18n** (en/es/pt-BR)                                                                                                                                                                                                           |
+| 8     | Intelligence                 | <StatusPlanned />                             | **AI Agents** with own LN address + Nostr identity + NWC wallet (one-click spawn, dashboard funding, scheduled tasks), Vercel AI Gateway router, sat-metered runs with subscriber discounts, Mode A (nsec) + Mode B (NIP-46/Amber) signing                                                                                                                                                                                                                                                                                                                                         |
 
 ---
 
@@ -31,101 +65,171 @@ Exceeded original scope. Delivered 90% of the backend infrastructure:
 - Zod validation for all API inputs
 - Next.js 16 + ESLint 9 upgrade
 
-### Month 2: CI/CD + Client SDK + React Hooks (IN PROGRESS)
+### Month 2: CI/CD + Auth Flow Upgrade (COMPLETED)
 
-With logging, auth, and integration tests done early:
-
-- GitHub Actions CI/CD pipeline (carried from Month 1)
-- TypeScript Client SDK (npm package, all 30 endpoints)
-- React Hooks package (`@lawallet-nwc/react`, 7 hooks)
-- Hook unit tests for existing 9 hooks
-- Coverage improvement to 60%+
+- GitHub Actions CI/CD pipeline with build integration
+- Security scanning in CI + coverage thresholds + test exclusion cleanup
+- Vercel configuration with framework detection and security headers
+- NIP-98 → JWT session authentication migration (PR #184)
+- Aligned frontend login behavior with the new JWT-based admin experience
+- TypeScript Client SDK + React Hooks package + Playwright E2E pulled forward to later phases
 
 ---
 
 ## Phase 2: Enhancement (Months 3-4)
 
-### Month 3: Admin Dashboard Enhancement + Nostr Login + E2E
+### Month 3: Figma Admin Dashboard + Onboarding + Landing Split (COMPLETED)
 
-Backend auth already complete; focus on frontend:
+The project pulled forward parts of Month 4 (white-label, branding, customizable landing) during this period:
 
-- Admin Dashboard: user management, activity monitor, logs panel, address enhancements
-- NIP-07 browser extension login + NIP-46 remote signing
-- Frontend component cleanup and SDK hook consumption
-- Playwright multi-browser E2E testing
+- Frontend stripped down and rebuilt around the new Figma direction
+- New Home, Users, Activity, Cards, and Settings experiences
+- Full-page login flow + responsive/mobile layout support
+- Component preview environment for fast UI iteration
+- shadcn/ui adopted as the base component system
+- Multi-tab Settings (Branding / Wallet / Infrastructure) with 8 theme presets
+- Image uploads for logotype/isotype branding + border radius presets
+- Setup banner + domain configuration UX
+- Onboarding wizard with `veintiuno.lat` community lookup, debounced username availability, NostrConnect form
+- `lawallet.io` landing extracted into its own [`lawallet-landing`](https://github.com/lawalletio/lawallet-landing) repo
+- Released [v0.9.0](https://github.com/lawalletio/lawallet-nwc/releases/tag/v0.9.0)
 
-### Month 4: User Dashboard + Courtesy NWC (lncurl) + Wallet Polish
+### Month 4: User Wallet + Admin Dashboard E2E + Schema Rewrite (COMPLETED)
 
-- **User Dashboard**: profile, npub/NIP-05 setup, address config, redirect management, NWC connection, preferences
-- Courtesy NWC via [lncurl](https://github.com/rolznz/lncurl) integration (no custom proxy container needed)
-- Wallet polish: payment history, receive interface, improved NWC flow
-- White-label customization + customizable landing page
-- E2E continued
+The largest release window in the project's history. Original scope (User Dashboard, Courtesy NWC Proxy, wallet polish, white-label) was significantly exceeded:
+
+- Monorepo migration
+- Brand-new user-facing wallet
+- Complete admin dashboard build-out
+- Schema rewrite enabling per-address NWC routing
+- System-wide activity log with real-time SSE
+- Full LUD-12 / LUD-16 / LUD-21 compliance via the mode-aware resolver
+- OpenAPI 3.1 spec with a live Scalar playground
+- Public docs site overhaul
+- Courtesy NWC reframed mid-month as a Bun-based **NWC notification service** on the `nostr-trigger` branch (feature-rich but not yet merged); a **lite version** lands in [Month 6](/docs/roadmap/month-6) as the LUD-16/21/22/NIP-57 settlement layer
 
 ---
 
 ## Phase 3: Expansion (Months 5-6)
 
-### Month 5: Lightning Compliance + NWC Listener
+### Month 5: Remote Wallets + Card System Apps + Platform Polish
 
-- LUD-16 full compliance (with alias/redirect)
-- NIP-57 zaps
-- LUD-21 verify endpoint
-- LUD-22 webhooks
-- NWC Payment Listener service (new container)
-- SDK + Hooks update
+Three themes, executed in dependency order — Remote Wallets first because every card and address binds to one.
 
-### Month 6: Docs + Deployment
+1. **Remote Wallets (Connections Manager)** — `RemoteWallet` model + pluggable NWC driver (LND / CLN / BTCPay reserved) + Connection Map UI (desktop canvas + mobile tabs); legacy `NWCConnection` rows migrated forward.
+2. **Card System Apps** — [`card-installer`](https://github.com/lawalletio/card-installer) (Android, NFC; bulk-writes blank NTAG424 cards and registers them as _initialized_) and [`card-manager`](https://github.com/lawalletio/card-manager) (prints an Activation QR for any initialized card). The end-user "Activate Card" flow lands in [Month 6](/docs/roadmap/month-6).
+3. **Platform Polish** — full NIP-05, relay picker, user data cache, onboarding v2 (infra-aware `.well-known` rewrites), customizable domain landing, admin home redesign, dashboard cache, PWA wallet, in-codebase plugin system + installer CLI, bug fixes.
 
-- API documentation (OpenAPI/Swagger for 30 routes)
-- Codebase documentation (expand ARCHITECTURE.md, CONTRIBUTING.md)
-- Deployment configs (Vercel, Netlify, Umbrel, Start9, Docker)
-- Security preparation and audit readiness
+### Month 6: NWC Payment Listener + Deploy Targets + Backup & Restore
 
----
+The infrastructure tier landed across the v1.1.0 → v1.4.0 releases; the settlement / compliance layer was deferred to [Month 7](/docs/roadmap/month-7).
 
-## Post-Grant Vision
+**Delivered:**
 
-See [Vision](../getting-started/vision) for the CRM + AI + Nostr communications roadmap (months 7+).
+- **NWC Payment Listener (transport-only)** — the `apps/listener/` echo stub became a live service: relay pool, HMAC-signed webhooks to `apps/web`, missed-event catch-up, never-drop webhook retry
+- **Card activation flow (SIMPLE + ONE_TIME)** — `CardActivationToken` model, mint / list / rescue endpoints, and the end-user `/wallet/activate/[id]` claim UI (MASTER account-share reserved — see Deferred)
+- **Deploy targets** — multi-arch Docker Hub images, Umbrel app-store auto-update, published Start9 / StartOS `.s9pk`
+- **Backup & Restore** — ADMIN zip export/import of 14 models with optional AES-256-GCM encryption (merge / replace modes)
+- **Listener dashboard + hardening**, expanded wallet settings, admins can grant ADMIN, read-only address view
 
----
+**Deferred to [Month 7](/docs/roadmap/month-7):**
 
-## What Already Exists (as of Month 1)
-
-Understanding the current state helps contextualize the roadmap:
-
-| Area | State |
-|------|-------|
-| API Routes | 30 handlers, all with error handling, validation, auth |
-| Admin Dashboard | Functional (cards, designs, addresses, settings) |
-| Wallet UI | Functional (login, balance, send, NWC setup, settings) |
-| Landing Page | Full page with waitlist, roadmap, supporters |
-| Auth Backend | JWT + NIP-98 + RBAC (4 roles) + maintenance mode |
-| Testing | 14 unit + 21 integration test files (154 tests) |
-| Database | 6 models (User, Card, CardDesign, Ntag424, LightningAddress, AlbySubAccount, Settings) |
-| NFC Cards | Full NTAG424 encryption, scan, write, OTC activation |
-| Alby Integration | Sub-account management via `@getalby/sdk` v7 |
+- **MASTER card account-share** — FOREVER QRs + `CardClaim` / `LightningAddressShare` / `RemoteWalletShare` model + share-revoke
+- **NWC Proxy Lite** settlement layer + full **LUD-16 / LUD-21 / LUD-22 / NIP-57** closeout
+- **`@lawallet-nwc/react`** extraction, **WordPress plugin**, **Resend** adapter, **Nostr scheduler**, threat model + audit prep, Vercel / Netlify configs
 
 ---
 
-## Lightning Address Priority
+## Phase 4: Monetization & Intelligence (Months 7-8)
 
-| Feature | Standard | Month |
-|---------|----------|-------|
-| Base lightning address | LUD-16 | 5 |
-| Zaps | NIP-57 | 5 |
-| Verify endpoint | LUD-21 | 5 |
-| Webhooks | LUD-22 | 5 |
-| Address redirect | -- | 5 |
-| Address management (admin) | -- | 3 |
-| User dashboard + npub | -- | 4 |
-| Courtesy NWC (via lncurl) | -- | 4 |
+### Month 7: Monetization Plane (Subscription Manager + Nostr Chat) — In Progress
+
+The active window. First it clears the work carried over from Month 6, then operators can charge users in sats for tier access and users can talk to each other.
+
+**Carried over from Month 6 (do first):** MASTER card account-share (FOREVER QRs), NWC Proxy Lite + full LUD-16 / LUD-21 / LUD-22 / NIP-57 closeout, `@lawallet-nwc/react` extraction, WordPress plugin, Resend adapter, Nostr scheduler, threat model + audit prep, Vercel / Netlify deploy configs.
+
+**Month 7 scope:**
+
+- **Subscription Manager** — operator-defined plans with monthly or one-time pricing in sats
+- **Perks (P0):** vanity Lightning address, email-to-Nostr bridge, sat allowance credited monthly
+- **Nostr Chat — DMs** (NIP-17 gift-wrapped over NIP-44, NIP-04 fallback) with relay-only message storage
+- **Email-to-Nostr bridge** — `username+inbox@domain.com` MX route delivered as NIP-44 DMs
+- **Operator → user broadcast** via instance nsec, segmented by tier
+- **Daily expiry cron** runs in `apps/listener`
+- **M5 rename:** legacy "Subscription Manager (admin)" follower-capture endpoint becomes "Follower Capture Endpoint"
+
+See [Month 7](/docs/roadmap/month-7).
+
+### Month 8: Intelligence Plane (AI Agents)
+
+Operators spawn AI agents with full identity and a wallet; users pay in sats with subscriber discounts.
+
+- **One-click agent spawn** from the dashboard — generates Nostr keypair, provisions `<slug>@domain.com` LN address, creates an NWC wallet via the M6 Proxy
+- **Per-agent funding** — operator clicks "Fund Agent", pays an invoice from their wallet, agent balance updates
+- **Identity Mode A** (server-side encrypted nsec, autonomous) and **Mode B** (NIP-46 / Amber bunker URI, delegated)
+- **Heartbeats / scheduled tasks** — cron-driven `POST`, `REPLY_TO_MENTIONS`, `ZAP_LIST`, `CUSTOM_PROMPT`
+- **Sat-metered runs** — debits the M7 user allowance first; falls back to a 402-style invoice from the agent's wallet
+- **Reference agents:** Drafter + Summarizer + custom OperatorBot
+- **Vercel AI SDK + AI Gateway** as the model router (no new container)
+
+See [Month 8](/docs/roadmap/month-8).
 
 ---
 
-## New Containers Timeline
+## Beyond M8
 
-| Month | Container | Service |
-|-------|-----------|---------|
-| 4 | External ([lncurl](https://github.com/rolznz/lncurl)) | Courtesy NWC wallets |
-| 5 | `lawallet-listener` | NWC Payment Listener |
+Group chat threads (NIP-29), operator-hosted paid Nostr relay (strfry/khatru), Cashu eCash mint, and the community plugin family (Events, Badges, Commerce) live in [Vision](/docs) under "Beyond M8 / Community Vision".
+
+---
+
+## Current State (as of v1.4.0)
+
+Snapshot of what has shipped so far. This grows each month as deliverables land.
+
+| Area              | State                                                                                                                                                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API Routes        | 79 route handlers, all wrapped with error handling, Zod validation, and unified auth                                                                                                                                       |
+| Admin Dashboard   | Full Figma rebuild — Home / Users / Activity / Cards / Designs / Settings, fully responsive                                                                                                                                |
+| Wallet UI         | Onboarding, Send / Receive / Scan, offline cache, NWC setup, full settings; **PWA installable** with offline service worker; **Activate Card** flow                                                                        |
+| Remote Wallets    | `RemoteWallet` model + pluggable NWC driver + Connection Map UI (desktop canvas + mobile tabs); LNCurl disposable wallets                                                                                                  |
+| NWC Listener      | Live transport service in `apps/listener/` — relay pool, HMAC webhooks, missed-event recovery, never-drop retry, realtime dashboard                                                                                        |
+| Landing           | Split into the [`lawallet-landing`](https://github.com/lawalletio/lawallet-landing) repo; this app redirects `/` there                                                                                                     |
+| Auth Backend      | NIP-98 → JWT exchange, dual-method (`Authorization: Nostr` or `Bearer`), RBAC with 4 roles, maintenance mode                                                                                                               |
+| Testing           | 108 unit/integration test files (Vitest + MSW + happy-dom) + 8 Playwright E2E specs, CI-enforced coverage thresholds                                                                                                       |
+| Database          | 15 Prisma models incl. `User`, `LightningAddress`, `RemoteWallet`, `Card`, `CardActivationToken`, `CardPaymentAttempt`, `CardDesign`, `Ntag424`, `ActivityLog`, `PluginRecord`, `NostrProfileCache`, `Settings`, `Invoice` |
+| Lightning Address | LUD-12 (comments) + LUD-21 (verify) live; LUD-16 alias / NWC modes; NIP-05 (`.well-known/nostr.json`); LUD-22 webhook _transport_ via listener; NIP-57 zap receipts on every NWC wallet (notification fast path + `lookup_invoice` settlement sweep) — full LUD-16/22 + NIP-57 closeout in M7                                    |
+| NFC Cards         | Full NTAG424 encryption, scan, write, OTC activation, BoltCard QR pairing, SIMPLE/ONE_TIME activation tokens                                                                                                               |
+| Backup & Restore  | ADMIN zip export/import of 14 models with optional AES-256-GCM encryption (merge / replace modes)                                                                                                                          |
+| Deploy            | Multi-arch Docker Hub images, Umbrel app-store auto-update, published Start9 `.s9pk`, installer CLI                                                                                                                        |
+| Plugins           | In-codebase plugin system (`apps/web/plugins/`) with a `badges` reference plugin; `pnpm plugin:new` scaffold                                                                                                               |
+| Alby Integration  | Sub-account management via `@getalby/sdk` v7                                                                                                                                                                               |
+| Developer Surface | OpenAPI 3.1 spec + Scalar Playground at [beta.lawallet.io/api-docs](https://beta.lawallet.io/api-docs); TS SDK + `@lawallet-nwc/react` extraction in M7                                                                    |
+| Monorepo          | pnpm workspaces + Turborepo — 4 apps (`web`, `docs`, `listener`, `cli`) + 3 packages (`sdk`, `shared`, `openapi`)                                                                                                          |
+
+---
+
+## Lightning Address Compliance Timeline
+
+| Feature                    | Standard | Month | Status               |
+| -------------------------- | -------- | ----- | -------------------- |
+| Address management (admin) | —        | 3     | <StatusDone />       |
+| User dashboard + npub      | —        | 4     | <StatusDone />       |
+| Payer comments             | LUD-12   | 4     | <StatusDone />       |
+| Verify endpoint            | LUD-21   | 4     | <StatusDone />       |
+| Address redirect           | —        | 5     | <StatusDone />       |
+| Base Lightning address     | LUD-16   | 4     | <StatusDone />       |
+| Webhooks                   | LUD-22   | 6 → 7 | <StatusInProgress /> |
+| Zaps                       | NIP-57   | 6 → 7 | <StatusInProgress /> |
+| Courtesy NWC (Proxy Lite)  | —        | 7     | <StatusPlanned />    |
+
+---
+
+## Containers Timeline
+
+| Month | Container            | Status                          | Service                                                                     |
+| ----- | -------------------- | ------------------------------- | --------------------------------------------------------------------------- |
+| 4     | `lawallet-listener`  | Stub in `apps/listener/` (echo) | NWC Payment Listener — added during the monorepo migration                  |
+| 6     | `lawallet-listener`  | ✅ Live (transport-only)        | NWC relay pool + HMAC payment webhooks + missed-event recovery (v1.1.0)     |
+| 7     | `lawallet-nwc-proxy` | ⏳ Planned (Lite)               | Courtesy NWC settlement layer for external providers (carried over from M6) |
+
+The **NWC Proxy** (carried into M7) is the last new container; M8 adds none. The email-to-Nostr bridge (M7) and the agent scheduler / heartbeat ticker (M8) extend `apps/listener`. Agent inference (M8) runs inside `apps/web` route handlers via the Vercel AI SDK. Container count settles at 3 (`web`, `listener`, `nwc-proxy`).

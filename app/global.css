@@ -1,141 +1,269 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+@import '@lawallet/branding/tokens.css';
+@import '@lawallet/branding/tokens/tailwind.css';
 
-/* ─── LaWallet Brand Overrides ─────────────────────────────── */
+/* ─── LaWallet v2 on Fumadocs ─────────────────────────────────
+   Night canvas, one tone of light per page (data-tone), Geist.
+   There is no light theme: the brand has none for interfaces. */
 
-:root {
-  --lw-gold: #F5A623;
-  --lw-gold-light: #FFD580;
-  --lw-teal: #26A69A;
-  --lw-teal-light: #4DB6AC;
-  --lw-coral: #E53935;
-  --lw-dark: #0A0A0F;
-  --lw-dark-card: #111118;
-  --lw-dark-border: #1e1e2a;
+@theme {
+  --font-sans: var(--font-geist), var(--lw-font-sans);
+  --font-mono: var(--font-geist-mono), var(--lw-font-mono);
 }
 
-/* Force dark mode as default — matches lawallet-nwc dark-first design */
-:root, .dark, [data-theme="dark"] {
-  --fd-background: var(--lw-dark);
-  --fd-foreground: 240 5% 92%;
-  --fd-muted: 240 4% 12%;
-  --fd-muted-foreground: 240 4% 60%;
-  --fd-card: 240 6% 7%;
-  --fd-card-foreground: 240 5% 92%;
-  --fd-border: 240 4% 14%;
-  --fd-primary: 36 91% 55%;
-  --fd-primary-foreground: 0 0% 5%;
-  --fd-accent: 240 4% 12%;
-  --fd-accent-foreground: 36 91% 55%;
-  --fd-ring: 36 91% 55%;
-
-  /* Sidebar */
-  --fd-sidebar-background: 240 6% 5%;
-  --fd-sidebar-foreground: 240 5% 82%;
-  --fd-sidebar-border: 240 4% 12%;
-  --fd-sidebar-primary: 36 91% 55%;
-  --fd-sidebar-primary-foreground: 0 0% 5%;
-  --fd-sidebar-accent: 240 4% 10%;
-  --fd-sidebar-accent-foreground: 36 91% 55%;
+:root,
+.dark {
+  --color-fd-background: var(--lw-color-night);
+  --color-fd-foreground: #f4f4f4;
+  --color-fd-muted: var(--lw-color-neutral-900);
+  --color-fd-muted-foreground: rgb(255 255 255 / 0.62);
+  --color-fd-popover: #121212;
+  --color-fd-popover-foreground: #f4f4f4;
+  --color-fd-card: #111112;
+  --color-fd-card-foreground: #f4f4f4;
+  --color-fd-border: var(--lw-color-rim);
+  --color-fd-secondary: rgb(255 255 255 / 0.06);
+  --color-fd-secondary-foreground: #f4f4f4;
+  --color-fd-accent: rgb(255 255 255 / 0.06);
+  --color-fd-overlay: rgb(0 0 0 / 0.6);
+  color-scheme: dark;
 }
 
-/* Light mode overrides */
-.light, [data-theme="light"] {
-  --fd-primary: 36 91% 45%;
-  --fd-primary-foreground: 0 0% 100%;
-  --fd-accent-foreground: 36 91% 40%;
-  --fd-ring: 36 91% 45%;
-  --fd-sidebar-primary: 36 91% 45%;
-  --fd-sidebar-primary-foreground: 0 0% 100%;
-  --fd-sidebar-accent-foreground: 36 91% 40%;
+/* The tone is resolved where it is declared, so re-map it inside every [data-tone]. */
+:root,
+.dark,
+[data-tone] {
+  --color-fd-primary: var(--lw-tone-light);
+  --color-fd-primary-foreground: var(--lw-color-night);
+  --color-fd-accent-foreground: var(--lw-tone-light);
+  --color-fd-ring: var(--lw-tone-light);
+  --color-fd-info: var(--lw-color-lightning-light);
+  --color-fd-warning: var(--lw-color-warning);
+  --color-fd-error: var(--lw-color-danger);
+  --color-fd-success: var(--lw-color-success);
+  --color-fd-idea: var(--lw-color-bitcoin-light);
 }
 
-/* ─── Custom Scrollbar (matching lawallet-nwc) ────────────── */
+.dark #nd-sidebar {
+  --color-fd-muted: rgb(255 255 255 / 0.05);
+  --color-fd-secondary: rgb(255 255 255 / 0.07);
+  --color-fd-muted-foreground: rgb(255 255 255 / 0.6);
+}
+
+html {
+  background: var(--lw-color-night);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/* ─── Type ───────────────────────────────────────────────── */
+
+/* Page titles take the weight of the logo. */
+#nd-page h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.prose :where(h2, h3, h4):not(:where(.not-prose *)) {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.prose :where(a):not(:where(.not-prose *, [data-card])) {
+  color: var(--lw-tone-light);
+  text-decoration-color: rgb(var(--lw-tone-rgb) / 0.45);
+}
+
+.prose :where(a):not(:where(.not-prose *, [data-card])):hover {
+  text-decoration-color: var(--lw-tone-light);
+}
+
+.prose :where(code):not(:where(pre *, .not-prose *)) {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  border-radius: 6px;
+  padding: 0.12em 0.4em;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--lw-color-rim);
+}
+
+/* The mono label: `// LIGHTNING` */
+.lw-label {
+  font: var(--lw-type-label);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: var(--lw-type-label-tracking);
+  text-transform: uppercase;
+  color: var(--lw-tone-light);
+}
+
+.lw-label::before {
+  content: '// ';
+  opacity: 0.45;
+}
+
+/* ─── Light ──────────────────────────────────────────────── */
+
+/* The tone arrives as light from above, not as a fill. */
+.lw-dome {
+  background:
+    radial-gradient(60% 70% at var(--lw-tone-pool-x) 100%, rgb(var(--lw-tone-pool-rgb) / calc(var(--lw-tone-pool-alpha) * 0.7)), transparent 70%),
+    radial-gradient(85% 75% at 50% -10%, rgb(var(--lw-tone-rgb) / var(--lw-tone-dome-alpha)), rgb(var(--lw-tone-rgb) / calc(var(--lw-tone-dome-alpha) * 0.3)) 45%, transparent 75%);
+}
+
+/* A faint dome above every docs page, in that page's tone. */
+#nd-page {
+  position: relative;
+  isolation: isolate;
+}
+
+#nd-page::before {
+  content: '';
+  position: absolute;
+  inset: -64px -10% auto;
+  height: 360px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 0%, rgb(var(--lw-tone-rgb) / 0.14), transparent 70%);
+}
+
+/* ─── Surfaces ───────────────────────────────────────────── */
+
+/* Cards are lit from the top left with a 1 px rim. No glow. */
+.lw-card {
+  background: var(--lw-gradient-card);
+  box-shadow: inset 0 0 0 1px var(--lw-color-rim);
+  border-radius: var(--lw-radius-panel);
+  transition: box-shadow var(--lw-duration-in) var(--lw-ease-ui), transform var(--lw-duration-in) var(--lw-ease-ui);
+}
+
+a.lw-card:hover {
+  box-shadow: inset 0 0 0 1px rgb(var(--lw-tone-rgb) / 0.45);
+}
+
+a.lw-card:active {
+  transform: scale(0.98);
+  transition-duration: var(--lw-duration-press);
+}
+
+/* Fumadocs <Card> in MDX gets the same treatment. */
+#nd-page .prose a[data-card='true'] {
+  background: var(--lw-gradient-card);
+  border-color: var(--lw-color-rim);
+  border-radius: 18px;
+}
+
+#nd-page .prose a[data-card='true']:hover {
+  border-color: rgb(var(--lw-tone-rgb) / 0.45);
+  background: var(--lw-gradient-card);
+}
+
+/* Pill buttons: tone fill lit from above, or glass. */
+.lw-btn {
+  --h: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--h);
+  padding: 0 calc(var(--h) * 0.48);
+  border-radius: var(--lw-radius-pill);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  transition: filter var(--lw-duration-in) var(--lw-ease-ui), background var(--lw-duration-in) var(--lw-ease-ui), transform var(--lw-duration-in) var(--lw-ease-ui);
+}
+
+.lw-btn:active {
+  transform: scale(0.96);
+  transition-duration: var(--lw-duration-press);
+}
+
+.lw-btn:focus-visible {
+  outline: 2px solid var(--lw-tone-light);
+  outline-offset: 3px;
+}
+
+.lw-btn-lg {
+  --h: 56px;
+  font-size: 16px;
+}
+
+.lw-btn-primary {
+  color: #fff;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.22), transparent 50%),
+    linear-gradient(color-mix(in srgb, var(--lw-tone) 86%, #fff), var(--lw-tone) 50%, color-mix(in srgb, var(--lw-tone) 62%, #000));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+.lw-btn-primary:hover {
+  filter: brightness(1.12);
+}
+
+.lw-btn-glass {
+  color: var(--lw-color-paper);
+  background: linear-gradient(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.06));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.lw-btn-glass:hover {
+  background: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.1));
+}
+
+/* A faint grid, used behind the hero. */
+.lw-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 0%, #000, transparent 80%);
+}
+
+/* ─── Scrollbar and selection ────────────────────────────── */
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--lw-dark);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--lw-teal);
-  border-radius: 3px;
+  background: rgb(255 255 255 / 0.12);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--lw-teal-light);
+  background: rgb(255 255 255 / 0.22);
 }
-
-/* ─── Brand Gradient Utilities ────────────────────────────── */
-
-.text-gradient-gold {
-  background: linear-gradient(135deg, #F5A623, #FFD580, #F5A623);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-gradient-teal {
-  background: linear-gradient(135deg, #26A69A, #4DB6AC, #80CBC4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-gradient-brand {
-  background: linear-gradient(135deg, #F5A623, #26A69A);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Glow Card Effect ────────────────────────────────────── */
-
-.glow-card {
-  position: relative;
-}
-
-.glow-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, #F5A623 30%, #26A69A 30%, #E53935 10%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: -1;
-}
-
-.glow-card:hover::before {
-  opacity: 1;
-}
-
-/* ─── Grid Pattern Background ─────────────────────────────── */
-
-.grid-pattern {
-  background-image:
-    linear-gradient(rgba(245, 166, 35, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 166, 35, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-/* ─── Animations ──────────────────────────────────────────── */
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  25% { transform: translateY(-20px) translateX(10px); }
-  50% { transform: translateY(10px) translateX(-15px); }
-  75% { transform: translateY(-10px) translateX(20px); }
-}
-
-/* ─── Selection Color ─────────────────────────────────────── */
 
 ::selection {
-  background: rgba(245, 166, 35, 0.3);
-  color: white;
+  background: rgb(var(--lw-tone-rgb) / 0.35);
+  color: #fff;
+}
+
+/* Tables: keep the last (description) column readable when the table scrolls on phones */
+.prose table td:last-child { min-width: 14rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lw-card,
+  .lw-btn {
+    transition: opacity 200ms;
+  }
+
+  .lw-btn:active,
+  a.lw-card:active {
+    transform: none;
+  }
 }

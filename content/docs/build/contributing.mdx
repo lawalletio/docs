@@ -1,0 +1,53 @@
+---
+title: Contributing
+description: Run the tests, follow the conventions and send a pull request.
+---
+
+Every LaWallet repository is open source under MIT. Pull requests are welcome.
+
+| Repository | What |
+|------------|------|
+| [lawallet-nwc](https://github.com/lawalletio/lawallet-nwc) | Server: webapp, API, listener |
+| [android-wallet](https://github.com/lawalletio/android-wallet) | The Android app |
+| [sdk](https://github.com/lawalletio/sdk) | `@lawallet/sdk` |
+| [lawallet-startos](https://github.com/lawalletio/lawallet-startos) | The Start9 package |
+| [branding](https://github.com/lawalletio/branding) | Logo, tokens and components |
+| [docs](https://github.com/lawalletio/docs) | This site |
+
+## Server checks
+
+Set up a checkout with [From source](/docs/deploy/from-source), then:
+
+```bash
+pnpm lint
+```
+
+```bash
+pnpm typecheck
+```
+
+```bash
+pnpm test
+```
+
+```bash
+pnpm e2e
+```
+
+| Layer | Tools |
+|-------|-------|
+| Unit and integration | Vitest, MSW, Prisma test helpers |
+| Components | React Testing Library, happy-dom |
+| End to end | Playwright |
+
+## Improve these docs
+
+```bash
+git clone https://github.com/lawalletio/docs && cd docs
+```
+
+```bash
+bun install && bun run dev
+```
+
+Pages are MDX files in `content/docs/`. Add a page, then list it in the folder's `meta.json`.

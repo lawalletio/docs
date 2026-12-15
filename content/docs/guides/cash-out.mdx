@@ -1,0 +1,35 @@
+---
+title: Cash out to pesos
+description: Let your users pay any Argentine bank account from sats or USDT.
+---
+
+Users send to a bank alias or CBU/CVU and the bank receives pesos (ARS). The swap runs on your community's own provider accounts.
+
+## Providers
+
+| Provider | Funded with |
+|----------|-------------|
+| **Bull Bitcoin** | Lightning, or onchain bitcoin with optional payjoin |
+| **Wapu** | Lightning, or USDT on Polygon, Arbitrum or Ethereum |
+
+## Turn it on
+
+<Steps>
+  <Step>
+    ### Add your API keys
+
+    **Admin → Integrations**: open Bull Bitcoin, Wapu or both, paste your keys and run the test.
+  </Step>
+  <Step>
+    ### Users see Cash out
+
+    The option appears in `/wallet` and in the [Android app](/docs/wallet/cash-out) for users of your server.
+  </Step>
+  <Step>
+    ### Follow each swap
+
+    **Admin → Swaps** lists every transfer with its live status. Bull Bitcoin swaps come with a PDF receipt.
+  </Step>
+</Steps>
+
+The listener keeps swap status in sync with the provider, so keep it running.

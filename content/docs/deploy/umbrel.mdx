@@ -1,0 +1,31 @@
+---
+title: Umbrel
+description: Install LaWallet from the Umbrel app store. Nothing to configure.
+---
+
+The Umbrel app runs the webapp, the payment listener and a private PostgreSQL database. It does not need a Lightning node on your Umbrel: payments go through remote wallets over NWC.
+
+<Steps>
+  <Step>
+    ### Install
+
+    Open **LaWallet NWC** in the [Umbrel app store](https://apps.umbrel.com/app/lawallet-nwc) and install it.
+  </Step>
+  <Step>
+    ### Open the dashboard
+
+    Open the app from your Umbrel home. It lands on `/admin`. Secrets are generated for you on install and stay the same across updates.
+  </Step>
+  <Step>
+    ### Become the admin
+
+    The first person to sign in becomes the root admin. Sign in with a Nostr extension, a remote signer or a key. See [First run](/docs/deploy/first-run).
+  </Step>
+  <Step>
+    ### Point your domain
+
+    Addresses need a public HTTPS domain. Set it under **Settings → Infrastructure**, then [route your domain](/docs/deploy/domain) to the app.
+  </Step>
+</Steps>
+
+Updates arrive through the Umbrel app store like any other app.

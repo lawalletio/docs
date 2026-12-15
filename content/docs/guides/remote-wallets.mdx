@@ -1,0 +1,30 @@
+---
+title: Remote wallets
+description: The wallet behind each address. Connect any NWC wallet, or start with a courtesy LNCurl wallet.
+---
+
+LaWallet never holds your users' sats. Every address is backed by a **remote wallet**: a wallet the user controls, reached over [Nostr Wallet Connect](/docs/standards/nip-47).
+
+## Two ways to get one
+
+| Option | When |
+|--------|------|
+| **Connect your own** | Paste a `nostr+walletconnect://…` string from Alby Hub, Primal or any NWC wallet. Full control. |
+| **LNCurl** | One tap creates a courtesy wallet at [lncurl.lol](https://lncurl.lol). Custodial and disposable: good to start, move to your own later. |
+
+New users can get an LNCurl wallet automatically. If an LNCurl server limits wallet creation per IP, set an `LNCURL_API_KEY` ([Environment](/docs/deploy/environment)).
+
+## What you can do with one
+
+- Set it as **primary**, pause it, rename it or remove it.
+- See its balance and connection string. Connection strings are encrypted at rest with `NWC_VAULT_SECRET`.
+- **Forward** what it receives to another address automatically, with receipts for every forward.
+- Get **notifications** of payments received or forwarded, by webhook or over Nostr.
+
+## Live payments: the listener
+
+The [payment listener](/docs/architecture#payment-listener) watches the relays of every remote wallet. It catches payments as they arrive, signs zap receipts, and catches up on events missed while it was down. Wallets that stop answering for 48 hours are archived.
+
+<Callout title="Only NWC today">
+  The wallet model is ready for LND, CLN and BTCPay drivers, but NWC is the only one implemented.
+</Callout>

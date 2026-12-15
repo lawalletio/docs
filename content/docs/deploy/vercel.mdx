@@ -1,0 +1,49 @@
+---
+title: Vercel
+description: Deploy the webapp to Vercel in one click, and run the listener somewhere always on.
+---
+
+Vercel runs the webapp and API. It can't keep the listener's relay connections open, so the listener runs on an always-on host (a small VPS, Fly or your node).
+
+<Steps>
+  <Step>
+    ### Generate a matched pair of env files
+
+    ```bash
+    curl -fsSLO https://raw.githubusercontent.com/lawalletio/lawallet-nwc/main/scripts/generate-deployment-env.sh && chmod +x generate-deployment-env.sh
+    ```
+
+    ```bash
+    ./generate-deployment-env.sh --mode cloud --output lawallet-cloud-env
+    ```
+
+    You get `web.env` for Vercel and `listener.env` for the listener host. Both share the database, the NWC vault key and the listener secrets.
+  </Step>
+  <Step>
+    ### Deploy the webapp
+
+    <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flawalletio%2Flawallet-nwc&project-name=lawallet-nwc&repository-name=lawallet-nwc&root-directory=apps%2Fweb&env=JWT_SECRET%2CNWC_VAULT_SECRET&envDescription=JWT_SECRET%20and%20NWC_VAULT_SECRET%20must%20each%20be%20a%20different%2032%2B%20character%20random%20string.%20Generate%20each%20with%3A%20openssl%20rand%20-base64%2032&envLink=https%3A%2F%2Fgithub.com%2Flawalletio%2Flawallet-nwc%2Fblob%2Fmain%2Fapps%2Fweb%2F.env.example" target="_blank" rel="noopener noreferrer" className="not-prose lw-btn lw-btn-primary my-2">Deploy to Vercel</a>
+
+    The button clones `lawallet-nwc` with `apps/web` as the root directory. Paste the values from `web.env`, and add a PostgreSQL database, for example Neon from the Vercel marketplace, so `DATABASE_URL` is set. Production builds apply database migrations automatically.
+  </Step>
+  <Step>
+    ### Run the listener
+
+    On any host that stays on, with the values from `listener.env`:
+
+    ```bash
+    docker run -d --name lawallet-listener -p 4100:4100 --env-file listener.env masize/lawallet-nwc-listener:latest
+    ```
+
+    Serve it over HTTPS. Set `WEB_ORIGIN` to your Vercel URL, and `LISTENER_URL` on Vercel to the listener's HTTPS URL. You can also set the listener under **Admin → Settings → NWC Services**.
+  </Step>
+  <Step>
+    ### Finish setup
+
+    Open your deployment and continue with [First run](/docs/deploy/first-run).
+  </Step>
+</Steps>
+
+<Callout title="Rate limits across instances">
+  Serverless functions don't share memory. Set `UPSTASH_REDIS_URL` and `UPSTASH_REDIS_TOKEN` (or Vercel KV's `KV_REST_API_*`) so rate limits are counted across every instance.
+</Callout>

@@ -1,0 +1,25 @@
+---
+title: AI agents (MCP)
+description: Connect Claude, ChatGPT, Cursor or Claude Code to your LaWallet account, with a daily spend limit.
+---
+
+Every LaWallet server includes a remote [Model Context Protocol](https://modelcontextprotocol.io) server. An agent connected to it can read balances and invoices, create invoices and addresses and, only if you allow it, pay invoices up to a daily limit you set.
+
+| URL | For |
+|-----|-----|
+| `https://<server>/api/mcp` | Signed-in agents. What your role and permissions allow. |
+| `https://<server>/api/mcp/public` | Anyone. Server info and its Lightning addresses. |
+
+## Connect
+
+1. Open **Connected apps**: in the wallet under **Settings → Security**, in the dashboard under **Account**.
+2. Copy the **MCP server URL** exactly as shown.
+3. Add it to your agent as a remote MCP server and approve the sign-in.
+
+Hosted clients like ChatGPT and claude.ai connect from their providers' servers, so a server on a home network needs a public URL. Claude Code and Cursor run on your computer and can reach it on your network.
+
+<Callout title="For operators">
+  Set **This instance endpoint** under **Settings → Infrastructure** to the exact public URL clients use. Every MCP token is bound to it. Changing it later disconnects every app.
+</Callout>
+
+Revoke an agent any time from **Connected apps**. The full reference is [`docs/MCP.md`](https://github.com/lawalletio/lawallet-nwc/blob/main/docs/MCP.md).

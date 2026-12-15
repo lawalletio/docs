@@ -1,91 +1,129 @@
 ---
-title: API Reference
-description: Current REST endpoints implemented in the LaWallet NWC repository.
+title: API reference
+description: Every route on a LaWallet server, grouped by what you want to do. With a live OpenAPI playground.
 ---
 
-## Status
+Every server publishes its own spec and playground. Use them for request and response shapes:
 
-The full OpenAPI/Swagger reference is still planned for the roadmap. Until then, this page documents the routes that currently exist in `lawallet-nwc`.
+| | |
+|--|--|
+| OpenAPI spec | `https://<server>/api/openapi.json` |
+| Playground | `https://<server>/api-docs` |
 
-## Authentication
+Routes below are relative to the server's endpoint, for example `https://wallet.example.com`. Authenticated routes take `Authorization: Nostr <event>` or `Bearer <token>`: see [Authentication](/docs/build/authentication).
 
-- `POST /api/jwt` — Exchange a NIP-98 signed request for a JWT
-- `GET /api/jwt` — Validate a JWT
-- `GET /api/jwt/protected` — Example protected route
-- `POST /api/jwt/protected` — Example protected route
+## Public
 
-## Users and Lightning Addresses
+No sign-in. Safe to call from any wallet or site.
 
-- `GET /api/users/me` — Load or create the current user
-- `GET /api/users/[userId]/cards` — List a user's cards
-- `GET /api/users/[userId]/role` — Read a user's role
-- `PUT /api/users/[userId]/role` — Update a user's role
-- `PUT /api/users/[userId]/lightning-address` — Assign or replace a lightning username
-- `PUT /api/users/[userId]/nwc` — Store or replace an NWC URI
-- `GET /api/lightning-addresses` — Admin list of lightning addresses
-- `GET /api/lightning-addresses/counts` — Admin summary counts
-- `GET /api/lightning-addresses/relays` — Relay information
-- `GET /api/lud16/[username]` — LUD-16 payRequest response
-- `GET /api/lud16/[username]/cb` — LUD-16 callback
+| Method | Route | What |
+|--------|-------|------|
+| `GET` | `/.well-known/lnurlp/{username}` | Lightning address pay request ([LUD-16](/docs/standards/lud-16)) |
+| `GET` | `/api/lud16/{username}/cb?amount=` | Get an invoice, amount in millisats |
+| `GET` | `/api/lud16/{username}/verify/{paymentHash}` | Check a payment settled ([LUD-21](/docs/standards/lud-21)) |
+| `GET` | `/.well-known/nostr.json?name=` | Nostr identity ([NIP-05](/docs/standards/nip-05)) |
+| `GET` | `/.well-known/lawallet.json` | Probe: is this domain served by LaWallet? |
+| `GET` | `/api/health`, `/api/version` | Health and version |
+| `GET` | `/api/setup/status` | Whether the server has an admin yet |
+| `GET` | `/api/withdraw-links/lnurl/{token}` | A withdraw link as LNURL-withdraw ([LUD-03](/docs/standards/lud-03)) |
+| `GET` | `/api/cards/{id}/scan` | A Bolt card tap ([LUD-03](/docs/standards/lud-03)) |
+
+## Your account
+
+| Method | Route | What |
+|--------|-------|------|
+| `POST`, `GET` | `/api/jwt` | Mint (same-origin) or check a session token |
+| `GET` | `/api/users/me` | The signed-in user |
+| `GET`, `DELETE` | `/api/account` | Your account, or delete it |
+| `POST` | `/api/account/identities/link/begin` | Link another Nostr key to your account |
+| `GET` | `/api/events` | Live updates (server-sent events) |
+
+## Addresses
+
+| Method | Route | What |
+|--------|-------|------|
+| `GET`, `POST` | `/api/wallet/addresses` | List or claim your addresses |
+| `GET`, `PUT`, `DELETE` | `/api/wallet/addresses/{username}` | Read, change the route of, or release an address |
+| `POST` | `/api/wallet/addresses/{username}/primary` | Make it your primary address |
+| `GET` | `/api/wallet/addresses/{username}/invoices` | Invoices paid to it |
+| `PUT`, `DELETE` | `/api/wallet/addresses/{username}/silent-payment` | Publish a silent payment address over BIP-353 |
+| `PUT`, `DELETE` | `/api/wallet/addresses/{username}/bolt12-offer` | Publish a BOLT12 offer over BIP-353 |
+| `PUT`, `DELETE` | `/api/wallet/addresses/{username}/usdt-polygon` | Receive USDT on Polygon at the address |
+| `POST` | `/api/wallet/addresses/alias-probe` | Check what a target address supports |
+| `GET`, `POST` | `/api/lightning-addresses` | All addresses, register one (operator) |
+| `GET` | `/api/lightning-addresses/check?username=` | Is a name free? |
+
+## Remote wallets
+
+| Method | Route | What |
+|--------|-------|------|
+| `GET`, `POST` | `/api/remote-wallets` | List or connect an NWC wallet |
+| `POST` | `/api/remote-wallets/lncurl` | Create a courtesy LNCurl wallet |
+| `GET`, `PATCH`, `DELETE` | `/api/remote-wallets/{id}` | Read, update or remove one |
+| `GET` | `/api/remote-wallets/{id}/balance` | Its balance |
+| `GET`, `PUT` | `/api/remote-wallets/{id}/receive-action` | Forward what it receives |
+| `GET`, `POST` | `/api/remote-wallets/{id}/notifications` | Webhook or Nostr notifications |
 
 ## Cards
 
-- `GET /api/cards` — List cards
-- `POST /api/cards` — Create a card
-- `GET /api/cards/counts` — Card counts
-- `GET /api/cards/[id]` — Card detail
-- `DELETE /api/cards/[id]` — Delete a card
-- `GET /api/cards/[id]/write` — Card write payload
-- `GET /api/cards/[id]/scan` — Card scan response
-- `OPTIONS /api/cards/[id]/scan` — CORS preflight for card scan
-- `GET /api/cards/[id]/scan/cb` — Card scan callback
-- `OPTIONS /api/cards/[id]/scan/cb` — CORS preflight for scan callback
-- `GET /api/cards/otc/[otc]` — Resolve OTC value
-- `POST /api/cards/otc/[otc]/activate` — Activate OTC flow
+| Method | Route | What |
+|--------|-------|------|
+| `GET`, `POST` | `/api/cards` | List or create cards (operator) |
+| `GET`, `PATCH`, `DELETE` | `/api/cards/{id}` | One card |
+| `GET`, `POST` | `/api/cards/{id}/activation-tokens` | Activation QRs |
+| `POST` | `/api/activation-tokens/{id}/claim` | Activate a card |
+| `GET` | `/api/wallet/cards` | Your cards |
+| `GET`, `POST` | `/api/card-designs`, `/api/card-designs/list` | Card designs |
 
-## Card Designs
+## Withdraw links
 
-- `GET /api/card-designs/list` — List card designs
-- `GET /api/card-designs/count` — Count card designs
-- `GET /api/card-designs/get/[id]` — Card-design detail
-- `POST /api/card-designs/import` — Import card designs
+| Method | Route | What |
+|--------|-------|------|
+| `GET`, `POST` | `/api/withdraw-links` | List or create links |
+| `GET` | `/api/withdraw-links/{id}` | One link |
+| `POST` | `/api/withdraw-links/{id}/reclaim` | Cancel it |
+| `GET`, `POST` | `/api/withdraw-links/claim/{token}` | Read or claim a link |
 
-## Settings and Administration
+## Cash out
 
-- `GET /api/settings` — Read settings
-- `POST /api/settings` — Update settings
-- `GET /api/admin/assign` — Read admin-assignment status
-- `POST /api/admin/assign` — Assign admin role
-- `GET /api/root/assign` — Read root-assignment status
-- `POST /api/root/assign` — Assign root/admin bootstrap role
+| Method | Route | What |
+|--------|-------|------|
+| `GET` | `/api/wallet/swaps/quote` | Quote Lightning → ARS |
+| `GET`, `POST` | `/api/wallet/swaps` | List or start a swap |
+| `POST` | `/api/wallet/swaps/onchain` | Swap from onchain bitcoin |
+| `GET`, `POST` | `/api/wallet/swaps/usdt/quote`, `/api/wallet/swaps/usdt` | Swap from USDT |
+| `GET` | `/api/wallet/swaps/{id}` | Status |
 
-## Remote Connections
+## Administration
 
-- `GET /api/remote-connections/[externalDeviceKey]` — Remote device bootstrap metadata
-- `POST /api/remote-connections/[externalDeviceKey]/cards` — Initialize a remote card
+| Method | Route | What |
+|--------|-------|------|
+| `GET`, `POST` | `/api/settings` | Server settings (admin) |
+| `GET` | `/api/users` | All users |
+| `GET`, `PUT` | `/api/users/{userId}/role` | A user's role |
+| `GET` | `/api/integrations` | Integrations |
+| `PUT` | `/api/integrations/{id}` | Configure one |
+| `POST` | `/api/admin/backup/export`, `/api/admin/backup/import` | Back up and restore |
+| `GET` | `/api/admin/listener/status` | The payment listener |
+| `GET` | `/api/activity` | The activity log (viewer and up) |
 
-## Other
+## AI agents
 
-- `POST /api/waitlist/subscribe` — Subscribe an email to the waitlist
+| Method | Route | What |
+|--------|-------|------|
+| `POST` | `/api/mcp` | MCP server, signed in with OAuth 2.1 |
+| `POST` | `/api/mcp/public` | MCP server, public tools |
 
-## Not Yet Implemented in This Repo
+See [AI agents](/docs/guides/ai-agents).
 
-The following routes and features are mentioned elsewhere in roadmap docs, but they are not part of the current API surface:
+## Try it
 
-- `/api/auth/login`
-- `/api/auth/refresh`
-- `/api/auth/nostr`
-- `/api/addresses/*`
-- Redirect-management endpoints
-- `/api/webhooks/*`
-- `/api/payments`
-- `.well-known/nostr.json`
+```bash
+curl https://wallet.example.com/.well-known/lnurlp/ana
+```
 
-## Auth Notes
+```bash
+curl "https://wallet.example.com/api/lud16/ana/cb?amount=21000000"
+```
 
-Protected routes use either:
-
-- `Authorization: Nostr <base64>` for direct NIP-98 authentication
-- `Authorization: Bearer <jwt>` for JWT-backed access after exchanging a NIP-98 request at `POST /api/jwt`
-
-See the [JWT Authentication guide](/docs/guides/jwt-authentication) for the current auth flow.
+The second call returns `pr`, a BOLT11 invoice for 21,000 sats, and a `verify` URL to poll.

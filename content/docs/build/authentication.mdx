@@ -1,0 +1,55 @@
+---
+title: Authentication
+description: Sign each request with a Nostr key (NIP-98), or swap one signature for a short-lived token.
+---
+
+LaWallet has no passwords and no API keys. A request is authenticated by a Nostr event that signs its URL, method and body ([NIP-98](/docs/standards/nip-98)).
+
+## Option 1: sign every request
+
+Send a kind `27235` event, base64-encoded, in the `Authorization` header:
+
+```text
+Authorization: Nostr <base64 event>
+```
+
+The event's `u` tag must be the URL on the server's configured **endpoint**, so a proxy that rewrites the host breaks signatures. The [SDK](/docs/build/sdk) does this for you on every call.
+
+## Option 2: a session token
+
+Exchange one signed request for a JWT, then send it as a bearer token.
+
+```bash
+curl -X POST https://wallet.example.com/api/jwt \
+  -H "Authorization: Nostr <base64 event>" \
+  -H "Content-Type: application/json" \
+  -d '{"expiresIn":"1h"}'
+```
+
+```json
+{ "token": "eyJhbGciOi…", "expiresIn": "1h", "type": "Bearer" }
+```
+
+```text
+Authorization: Bearer <token>
+```
+
+- The default lifetime is one hour.
+- The token carries the user's pubkey, role and permissions.
+- Minting is same-origin only: it's for the server's own web pages. Third-party apps sign each request instead.
+- `GET /api/jwt` with the bearer header checks a token.
+
+## Roles
+
+| Role | Can |
+|------|-----|
+| `ADMIN` | Everything |
+| `OPERATOR` | Cards, designs and addresses |
+| `VIEWER` | Read only |
+| `USER` | Their own account and addresses |
+
+See [Admin dashboard](/docs/guides/admin#roles).
+
+## Other sign-in methods
+
+People can also sign in to the web pages with a passkey, a NIP-46 remote signer or an email link. Under the hood each one becomes a Nostr key, so the API sees the same thing.

@@ -1,0 +1,57 @@
+---
+title: Lightning addresses
+description: Give everyone name@yourdomain. Route it to a wallet, forward it, and publish onchain and USDT too.
+---
+
+A Lightning address on your domain, like `ana@yourclub.org`, works with any wallet that can pay one ([LUD-16](/docs/standards/lud-16)). The same name is the user's Nostr identity ([NIP-05](/docs/standards/nip-05)).
+
+## Create one
+
+- **Users claim their own** at `/wallet` or in the [Android app](/docs/wallet). You can make the first address free and charge for more under **Settings → Wallet → Paid registration**.
+- **Admins register any name** under **Addresses → Register**.
+
+## Where payments go
+
+Each address has one route:
+
+| Route | What happens |
+|-------|--------------|
+| **Wallet** | Invoices come from the user's [remote wallet](/docs/guides/remote-wallets) over NWC. The default. |
+| **Alias** | Points at another Lightning address. The payer's wallet is sent straight there. |
+| **Proxy alias** | The server receives the payment, then forwards it to another address after it settles. |
+
+## What every address supports
+
+| Standard | What the payer gets |
+|----------|---------------------|
+| [LUD-06](/docs/standards/lud-06), [LUD-16](/docs/standards/lud-16) | Pay by name |
+| [LUD-12](/docs/standards/lud-12) | Add a comment |
+| [LUD-21](/docs/standards/lud-21) | Check the payment settled |
+| [NIP-57](/docs/standards/nip-57) | Zaps, with receipts signed by the server |
+| [NIP-05](/docs/standards/nip-05) | The same name as a Nostr identity |
+
+An alias inherits what the target address supports.
+
+## Receive onchain and USDT at the same name
+
+From an address's detail page, publish more ways to pay it:
+
+| Add | How payers use it |
+|-----|-------------------|
+| **Silent payment address** | `₿ana@yourclub.org` pays onchain to a fresh output every time ([BIP-352](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki), [BIP-353](https://github.com/bitcoin/bips/blob/master/bip-0353.mediawiki)). |
+| **BOLT12 offer** | Paste an `lno1…` offer from your node. It is published next to the silent payment address ([BOLT12](/docs/standards/bolt12)). |
+| **USDT on Polygon** | Wallets that read settlement options can pay dollars to `ana@yourclub.org`. |
+
+Silent payment and BOLT12 records are DNS records. Connect **Vercel DNS** or **Cloudflare DNS** under **Integrations** so the server can publish them for your domain.
+
+## Test an address
+
+```bash
+curl https://yourclub.org/.well-known/lnurlp/ana
+```
+
+The answer is a `payRequest` with a `callback`. Ask it for an invoice of 1,000 sats (amounts are in millisats):
+
+```bash
+curl "https://wallet.example.com/api/lud16/ana/cb?amount=1000000"
+```

@@ -1,0 +1,40 @@
+---
+title: Onchain
+description: Private onchain bitcoin, with keys that never leave your phone.
+---
+
+The onchain wallet runs on the phone, built on BDK. Keys live in the Android Keystore.
+
+## Silent payments
+
+Share one reusable `sp1…` address. Each payer sends to a fresh output, so nobody watching the chain can link your payments ([BIP-352](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)).
+
+- **Receive:** the app scans for your payments through a Frigate server. The default is `frigate.2140.dev` on mainnet; set your own per network.
+- **Send:** to any `sp1…` address, or to a `bitcoin:` link with an `sp=` field.
+
+## Pay a name
+
+Type `₿ana@lawallet.io` to pay onchain by name ([BIP-353](https://github.com/bitcoin/bips/blob/master/bip-0353.mediawiki)). The phone checks the DNSSEC proof itself. If the name has no bitcoin record, the app falls back to Lightning.
+
+A [LaWallet server](/docs/guides/lightning-addresses) can publish these records for every address on your domain.
+
+## Payjoin
+
+Payjoin is on when the receiver supports it: BIP-77 (v2, through an OHTTP relay) and BIP-78 (v1). It breaks the common assumption that all inputs belong to the sender.
+
+## Wallets you can add
+
+| Type | Details |
+|------|---------|
+| Single key | Create or restore a BIP-39 phrase. BIP-44, 49, 84 and 86. |
+| Watch-only | Import an xpub, ypub, zpub, a descriptor or an address. |
+| Multisig vault | `wsh(sortedmulti)` with Sparrow, Nunchuk, Coldcard or another hardware wallet as cosigners. Sign PSBTs by animated QR, file or text. |
+
+## Fees and your node
+
+- Fee tiers, with RBF on by default and **Speed up** for stuck payments.
+- Use your own Electrum server per network, including Signet. A node on your LAN works by name, for example `umbrel.local:60001`.
+
+<Callout type="warn" title="Onchain takes time">
+  Onchain payments confirm in blocks, roughly every ten minutes. Network fees go to miners and depend on how busy the chain is.
+</Callout>

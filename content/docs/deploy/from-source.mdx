@@ -1,0 +1,82 @@
+---
+title: From source
+description: Run LaWallet locally to develop, test or customise it.
+---
+
+`lawallet-nwc` is a pnpm and Turborepo monorepo: `apps/web` (Next.js), `apps/listener`, and shared packages.
+
+## Requirements
+
+- Node.js 24 (`nvm use` reads `.nvmrc`)
+- pnpm
+- Docker, for the database (or PostgreSQL 14+)
+
+## The one-command path
+
+```bash
+git clone https://github.com/lawalletio/lawallet-nwc.git && cd lawallet-nwc
+```
+
+```bash
+pnpm install && pnpm start:dev-server
+```
+
+It writes env files with fresh secrets, starts a Postgres container for this checkout, migrates and seeds it, then runs the webapp. It prints the URL, `http://localhost:<port>/admin`: the port is picked per checkout, so several worktrees can run at once.
+
+Start the listener in a second terminal when you need it:
+
+```bash
+pnpm dev:listener
+```
+
+## Step by step
+
+<Steps>
+  <Step>
+    ### Install
+
+    ```bash
+    pnpm install
+    ```
+  </Step>
+  <Step>
+    ### Start Postgres
+
+    ```bash
+    JWT_SECRET="$(openssl rand -hex 32)" docker compose up -d postgres
+    ```
+  </Step>
+  <Step>
+    ### Create the env file
+
+    ```bash
+    pnpm dev:env
+    ```
+
+    Or by hand: `cp apps/web/.env.example apps/web/.env`, then set `DATABASE_URL`, `JWT_SECRET` and `NWC_VAULT_SECRET` (two different values from `openssl rand -base64 48`).
+  </Step>
+  <Step>
+    ### Migrate the database
+
+    ```bash
+    pnpm --filter @lawallet-nwc/web exec prisma migrate deploy
+    ```
+  </Step>
+  <Step>
+    ### Run
+
+    ```bash
+    pnpm --filter @lawallet-nwc/web dev
+    ```
+
+    The app runs at `http://localhost:3000`.
+  </Step>
+</Steps>
+
+## Checks
+
+```bash
+pnpm lint && pnpm typecheck && pnpm test
+```
+
+See [Contributing](/docs/build/contributing) for tests, end-to-end runs and pull requests.
