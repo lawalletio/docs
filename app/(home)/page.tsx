@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Code2, Nfc, Server, Smartphone, Ter
 const LAYERS = [
   {
     tone: 'btc',
-    label: 'Onchain',
+    label: 'Save · onchain',
     title: 'Private onchain.',
     text: 'Silent payments: a fresh output for every payment, from one reusable name.',
     std: 'BIP-352 · BIP-353 · Payjoin',
@@ -13,7 +13,7 @@ const LAYERS = [
   },
   {
     tone: 'ln',
-    label: 'Lightning',
+    label: 'Spend · Lightning',
     title: 'Sats in a second.',
     text: 'A Lightning address on your own domain that any wallet can pay.',
     std: 'LUD-16 · NIP-47 · NIP-57',
@@ -21,7 +21,7 @@ const LAYERS = [
   },
   {
     tone: 'usdt',
-    label: 'USDT',
+    label: 'Bridge · USDT',
     title: 'Dollars, same name.',
     text: 'Self-custody USDT on Polygon and Tron, and cash out to pesos.',
     std: 'Polygon · Tron',

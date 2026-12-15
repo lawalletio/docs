@@ -1,1 +1,1 @@
-{ "title": "Android wallet", "pages": ["index", "lightning", "onchain", "usdt", "cash-out", "nfc"] }
+{ "title": "Android wallet", "pages": ["index", "onchain", "lightning", "usdt", "cash-out", "nfc"] }

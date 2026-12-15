@@ -35,7 +35,7 @@ content/docs/        Pages, in MDX. Each folder's meta.json sets the sidebar ord
   api-reference/     REST routes
   standards/         One page per protocol, with a support table
   architecture/      How a server is put together
-  roadmap/ reports/ changelogs/   The grant and release history
+  roadmap/ changelogs/ The roadmap and release history
 components/flow.tsx  The one-line sequence diagram used in standards pages
 public/logos/        The logo (from the brand kit) and deploy target logos
 ```

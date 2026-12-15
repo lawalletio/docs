@@ -21,6 +21,9 @@ const config = {
       { source: '/docs/integrations/wordpress', destination: '/docs/guides/wordpress', permanent: true },
       { source: '/docs/architecture/lawallet-web', destination: '/docs/architecture', permanent: true },
       { source: '/docs/architecture/nwc-proxy', destination: '/docs/guides/remote-wallets', permanent: true },
+      { source: '/docs/opensats', destination: '/docs/roadmap', permanent: true },
+      { source: '/docs/reports', destination: '/docs/roadmap', permanent: true },
+      { source: '/docs/reports/:slug*', destination: '/docs/roadmap', permanent: true },
     ];
   },
 };
